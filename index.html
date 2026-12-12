@@ -23,34 +23,34 @@
                     },
                     colors: {
                         paper: {
-                            bg: '#F7F5F0',
-                            card: '#FFFFFF',
-                            border: '#E5E0D8',
-                            ink: '#1F1D1A',
-                            muted: '#6B665E',
+                            bg: '#EEF4FB',
+                            card: 'rgba(255, 255, 255, 0.72)',
+                            border: 'rgba(255, 255, 255, 0.75)',
+                            ink: '#0F172A',
+                            muted: '#475569',
                         },
                         charcoal: {
-                            bg: '#1C1B19',
-                            card: '#242320',
-                            border: '#33312E',
-                            ink: '#F2EFE9',
-                            muted: '#A39E93',
+                            bg: '#090F1D',
+                            card: 'rgba(255, 255, 255, 0.06)',
+                            border: 'rgba(255, 255, 255, 0.14)',
+                            ink: '#F1F5F9',
+                            muted: '#94A3B8',
                         },
                         forest: {
-                            DEFAULT: '#1B5E4B',
-                            hover: '#14493A',
-                            soft: '#EAF3F0',
-                            darkSoft: '#192E28',
+                            DEFAULT: '#2563EB',
+                            hover: '#1D4ED8',
+                            soft: 'rgba(37, 99, 235, 0.10)',
+                            darkSoft: 'rgba(56, 189, 248, 0.14)',
                         },
                         ochre: {
-                            DEFAULT: '#C26D1F',
-                            soft: '#FDF4E7',
-                            darkSoft: '#2E2419',
+                            DEFAULT: '#D97706',
+                            soft: 'rgba(245, 158, 11, 0.12)',
+                            darkSoft: 'rgba(245, 158, 11, 0.15)',
                         }
                     },
                     boxShadow: {
-                        paper: '0 1px 2px rgba(31, 29, 26, 0.04), 0 4px 12px rgba(31, 29, 26, 0.03)',
-                        'paper-hover': '0 4px 16px rgba(31, 29, 26, 0.07)',
+                        paper: '0 8px 32px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.75)',
+                        'paper-hover': '0 14px 36px rgba(37, 99, 235, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85)',
                     }
                 }
             }
@@ -71,11 +71,11 @@
             background: transparent;
         }
         ::-webkit-scrollbar-thumb {
-            background: #D6D0C6;
+            background: rgba(100, 116, 139, 0.35);
             border-radius: 999px;
         }
         .dark ::-webkit-scrollbar-thumb {
-            background: #3D3A36;
+            background: rgba(148, 163, 184, 0.25);
         }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -85,19 +85,511 @@
             scrollbar-width: none;
         }
         .drop-zone-active {
-            border-color: #1B5E4B !important;
-            background-color: rgba(27, 94, 75, 0.06) !important;
+            border-color: #2563EB !important;
+            background-color: rgba(37, 99, 235, 0.08) !important;
+        }
+
+        /* Nền sáng/tối có ánh sáng mờ giúp hiệu ứng kính (Glassmorphism) nổi rõ */
+        .paper-dot-bg {
+            background-color: #EEF4FB;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.26) 0%, transparent 42%),
+                radial-gradient(circle at 86% 14%, rgba(37, 99, 235, 0.18) 0%, transparent 44%),
+                radial-gradient(circle at 52% 88%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
+                radial-gradient(rgba(37, 99, 235, 0.07) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+            background-attachment: fixed;
+        }
+        .dark .paper-dot-bg {
+            background-color: #090F1D;
+            background-image:
+                radial-gradient(circle at 14% 12%, rgba(14, 165, 233, 0.24) 0%, transparent 42%),
+                radial-gradient(circle at 84% 16%, rgba(37, 99, 235, 0.22) 0%, transparent 46%),
+                radial-gradient(circle at 55% 86%, rgba(245, 158, 11, 0.12) 0%, transparent 46%),
+                radial-gradient(rgba(226, 232, 240, 0.05) 1px, transparent 1px);
+        }
+
+        /* Thẻ kính mờ thật (True Frosted Glass Surface) */
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.45));
+            backdrop-filter: blur(20px) saturate(165%);
+            -webkit-backdrop-filter: blur(20px) saturate(165%);
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+        }
+        .dark .glass-panel {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.03));
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 34px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+
+        /* Chuyển động mượt mà, tự nhiên cho góc học tập */
+        @keyframes orbDrift {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(24px, -18px) scale(1.08); }
+        }
+        .animate-orb { animation: orbDrift 14s ease-in-out infinite; }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(6px) rotate(-2deg); }
+        }
+        @keyframes noteSway {
+            0%, 100% { transform: rotate(-2.5deg); }
+            50% { transform: rotate(2.5deg); }
+        }
+        @keyframes plantSway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2.5deg); }
+        }
+        @keyframes penGlide {
+            0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+            50% { transform: translate(-4px, 3px) rotate(-4deg); }
+        }
+        @keyframes sparklePulse {
+            0%, 100% { opacity: 0.35; transform: scale(0.85); }
+            50% { opacity: 0.95; transform: scale(1.12); }
+        }
+        @keyframes clockSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes steamRise {
+            0% { transform: translateY(5px) scaleX(0.92); opacity: 0; }
+            45% { opacity: 0.7; }
+            100% { transform: translateY(-12px) scaleX(1.1); opacity: 0; }
+        }
+        @keyframes inkFlow {
+            0% { stroke-dashoffset: 72; opacity: 0.25; }
+            50% { stroke-dashoffset: 0; opacity: 0.9; }
+            100% { stroke-dashoffset: -72; opacity: 0.25; }
+        }
+        @keyframes lampGlow {
+            0%, 100% { opacity: 0.22; }
+            50% { opacity: 0.45; }
+        }
+        @keyframes cloudDrift {
+            0%, 100% { transform: translateX(-5px); }
+            50% { transform: translateX(7px); }
+        }
+        @keyframes moteDrift {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.25; }
+            50% { transform: translate(6px, -14px) scale(1.3); opacity: 0.75; }
+        }
+        @keyframes confettiDrop {
+            0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+            100% { transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)); opacity: 0; }
+        }
+
+        .animate-float-slow { animation: floatSlow 7.5s ease-in-out infinite; }
+        .animate-float-reverse { animation: floatReverse 9s ease-in-out infinite; }
+        .animate-note-sway {
+            animation: noteSway 6.5s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: top center;
+        }
+        .animate-plant-sway {
+            animation: plantSway 5.2s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: bottom center;
+        }
+        .animate-pen-glide { animation: penGlide 4.8s ease-in-out infinite; }
+        .animate-sparkle {
+            animation: sparklePulse 3.6s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .animate-clock-spin {
+            animation: clockSpin 14s linear infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .animate-steam-1 { animation: steamRise 3s ease-in-out infinite; }
+        .animate-steam-2 { animation: steamRise 3s ease-in-out 1.2s infinite; }
+        .animate-ink-flow {
+            stroke-dasharray: 72;
+            animation: inkFlow 4.8s ease-in-out infinite;
+        }
+        .animate-lamp-glow { animation: lampGlow 4s ease-in-out infinite; }
+        .animate-cloud-drift { animation: cloudDrift 9s ease-in-out infinite; }
+        .animate-mote { animation: moteDrift 6s ease-in-out infinite; }
+
+        .study-card-hover {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .study-card-hover:hover {
+            transform: translateY(-3px);
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 14px 34px -8px rgba(37, 99, 235, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+        }
+        .dark .study-card-hover:hover {
+            border-color: rgba(56, 189, 248, 0.38);
+            box-shadow: 0 14px 34px -8px rgba(2, 132, 199, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        }
+        .paper-confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 70;
+            border-radius: 2px;
+            animation: confettiDrop 1.25s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+        }
+
+        /* ================= NÚT KÍNH MỜ THẬT SỰ (LIQUID GLASS BUTTONS) ================= */
+        .btn-glass,
+        .btn-glass-primary,
+        .btn-glass-danger,
+        .btn-glass-pill,
+        .btn-glass-mini {
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(18px) saturate(185%);
+            -webkit-backdrop-filter: blur(18px) saturate(185%);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s ease,
+                        background 0.25s ease,
+                        border-color 0.25s ease,
+                        color 0.2s ease;
+        }
+
+        /* Lớp bóng phản chiếu trên nửa trên mặt kính */
+        .btn-glass::before,
+        .btn-glass-primary::before,
+        .btn-glass-danger::before,
+        .btn-glass-pill::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            height: 50%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.04) 100%);
+            pointer-events: none;
+        }
+        .dark .btn-glass::before,
+        .dark .btn-glass-pill::before {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.01) 100%);
+        }
+        .dark .btn-glass-primary::before {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.02) 100%);
+        }
+
+        /* Vệt sáng pha lê lướt qua mặt kính khi di chuột */
+        .btn-glass::after,
+        .btn-glass-primary::after,
+        .btn-glass-danger::after,
+        .btn-glass-pill::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -135%;
+            width: 80%;
+            height: 100%;
+            background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.65) 50%, transparent 100%);
+            transform: skewX(-22deg);
+            transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+        .dark .btn-glass::after,
+        .dark .btn-glass-pill::after {
+            background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+        }
+        .btn-glass:hover::after,
+        .btn-glass-primary:hover::after,
+        .btn-glass-danger:hover::after,
+        .btn-glass-pill:hover::after {
+            left: 145%;
+        }
+
+        /* Biểu tượng bên trong nút chuyển động nhẹ khi hover */
+        .btn-glass svg,
+        .btn-glass-primary svg,
+        .btn-glass-danger svg,
+        .btn-glass-mini svg {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-glass:hover svg,
+        .btn-glass-primary:hover svg,
+        .btn-glass-danger:hover svg,
+        .btn-glass-mini:hover svg {
+            transform: scale(1.14) rotate(-6deg);
+        }
+
+        /* Nút kính trong suốt trung tính */
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.48);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+            color: #0F172A;
+        }
+        .btn-glass:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.72);
+            border-color: rgba(56, 189, 248, 0.7);
+            box-shadow: 0 10px 26px -6px rgba(37, 99, 235, 0.22), inset 0 1px 1px rgba(255, 255, 255, 1);
+        }
+        .dark .btn-glass {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            color: #F1F5F9;
+        }
+        .dark .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(125, 211, 252, 0.55);
+            box-shadow: 0 10px 28px -6px rgba(14, 165, 233, 0.30), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+        }
+
+        /* Nút kính chính xanh dương pha lê (Translucent Cobalt/Sky Glass) */
+        .btn-glass-primary {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.78), rgba(14, 165, 233, 0.72));
+            border: 1px solid rgba(255, 255, 255, 0.48);
+            box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+            color: #FFFFFF;
+            text-shadow: 0 1px 2px rgba(15, 23, 42, 0.18);
+        }
+        .btn-glass-primary:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.88), rgba(2, 132, 199, 0.85));
+            border-color: rgba(255, 255, 255, 0.72);
+            box-shadow: 0 12px 28px -4px rgba(14, 165, 233, 0.52), inset 0 1px 2px rgba(255, 255, 255, 0.75);
+        }
+        .dark .btn-glass-primary {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.30), rgba(37, 99, 235, 0.42));
+            border: 1px solid rgba(125, 211, 252, 0.50);
+            box-shadow: 0 8px 26px -4px rgba(14, 165, 233, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.38);
+            color: #F8FAFC;
+        }
+        .dark .btn-glass-primary:hover {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.42), rgba(37, 99, 235, 0.55));
+            border-color: rgba(186, 230, 253, 0.72);
+            box-shadow: 0 12px 30px -4px rgba(56, 189, 248, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Nút kính cảnh báo / xóa */
+        .btn-glass-danger {
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.10), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+            color: #DC2626;
+        }
+        .btn-glass-danger:hover {
+            transform: translateY(-2px);
+            background: rgba(239, 68, 68, 0.80);
+            border-color: rgba(255, 255, 255, 0.45);
+            box-shadow: 0 10px 24px -4px rgba(239, 68, 68, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+            color: #FFFFFF;
+        }
+        .dark .btn-glass-danger {
+            background: rgba(239, 68, 68, 0.16);
+            border-color: rgba(248, 113, 113, 0.38);
+            color: #FCA5A5;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+        .dark .btn-glass-danger:hover {
+            background: rgba(239, 68, 68, 0.48);
+            border-color: rgba(252, 165, 165, 0.6);
+            color: #FFFFFF;
+        }
+
+        /* Nút kính nhỏ gọn trong thẻ thống kê */
+        .btn-glass-mini {
+            background: rgba(255, 255, 255, 0.52);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+        .btn-glass-mini:hover {
+            transform: translateY(-1.5px);
+            background: rgba(255, 255, 255, 0.82);
+            border-color: rgba(56, 189, 248, 0.65);
+            box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.22);
+        }
+        .dark .btn-glass-mini {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.18);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+        .dark .btn-glass-mini:hover {
+            background: rgba(56, 189, 248, 0.20);
+            border-color: rgba(125, 211, 252, 0.5);
+        }
+
+        /* Thẻ lọc môn học dạng kính mờ */
+        .btn-glass-pill {
+            background: rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            color: #475569;
+        }
+        .btn-glass-pill:hover {
+            transform: translateY(-1.5px);
+            background: rgba(255, 255, 255, 0.76);
+            border-color: rgba(56, 189, 248, 0.65);
+            color: #0F172A;
+        }
+        .dark .btn-glass-pill {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            color: #94A3B8;
+        }
+        .dark .btn-glass-pill:hover {
+            background: rgba(255, 255, 255, 0.13);
+            border-color: rgba(125, 211, 252, 0.45);
+            color: #F8FAFC;
+        }
+        .btn-glass-pill.is-active {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.80), rgba(14, 165, 233, 0.74));
+            border-color: rgba(255, 255, 255, 0.55);
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px -4px rgba(37, 99, 235, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+        }
+        .dark .btn-glass-pill.is-active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.34), rgba(37, 99, 235, 0.46));
+            border-color: rgba(125, 211, 252, 0.58);
+            color: #FFFFFF;
+        }
+
+        /* Hiệu ứng nhấn xuống có độ nảy nhẹ */
+        .btn-glass:active,
+        .btn-glass-primary:active,
+        .btn-glass-danger:active,
+        .btn-glass-pill:active,
+        .btn-glass-mini:active {
+            transform: translateY(0px) scale(0.96);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-float-slow, .animate-float-reverse, .animate-note-sway, .animate-plant-sway,
+            .animate-pen-glide, .animate-sparkle, .animate-clock-spin, .animate-steam-1,
+            .animate-steam-2, .animate-ink-flow, .animate-lamp-glow, .animate-cloud-drift, .animate-mote, .animate-orb {
+                animation: none;
+            }
+            .btn-glass::after, .btn-glass-primary::after, .btn-glass-danger::after, .btn-glass-pill::after {
+                display: none;
+            }
         }
     </style>
 </head>
-<body class="bg-paper-bg text-paper-ink dark:bg-charcoal-bg dark:text-charcoal-ink font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+<body class="paper-dot-bg bg-paper-bg text-paper-ink dark:bg-charcoal-bg dark:text-charcoal-ink font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col relative">
+
+    <!-- ================= NỀN ÁNH SÁNG KÍNH MỜ & DỤNG CỤ HỌC TẬP (XANH DƯƠNG & HỔ PHÁCH) ================= -->
+    <div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none">
+        <!-- Các quầng sáng mờ chuyển động chậm tạo chiều sâu cho lớp kính -->
+        <div class="absolute -top-24 -left-20 w-96 h-96 rounded-full bg-sky-400/25 dark:bg-sky-500/20 blur-3xl animate-orb"></div>
+        <div class="absolute top-1/3 -right-24 w-[420px] h-[420px] rounded-full bg-blue-500/20 dark:bg-blue-600/20 blur-3xl animate-orb" style="animation-delay: -5s;"></div>
+        <div class="absolute -bottom-24 left-1/3 w-96 h-96 rounded-full bg-amber-300/20 dark:bg-amber-500/12 blur-3xl animate-orb" style="animation-delay: -9s;"></div>
+
+        <!-- Giấy nhớ dán băng keo xanh dương đung đưa nhẹ (Trái trên) -->
+        <svg class="hidden xl:block absolute top-24 left-5 w-24 h-24 opacity-80 dark:opacity-55 drop-shadow-md" viewBox="0 0 100 100" fill="none">
+            <defs>
+                <linearGradient id="stickyGrad" x1="16" y1="18" x2="82" y2="86" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFBEB"/>
+                    <stop offset="100%" stop-color="#FDE68A"/>
+                </linearGradient>
+            </defs>
+            <g class="animate-note-sway">
+                <rect x="20" y="23" width="60" height="60" rx="6" fill="#0F172A" opacity="0.06"/>
+                <path d="M18 20H78V69L65 82H18V20Z" fill="url(#stickyGrad)"/>
+                <path d="M65 82V69H78L65 82Z" fill="#F59E0B" opacity="0.45"/>
+                <rect x="35" y="12" width="28" height="11" rx="2" fill="#38BDF8" opacity="0.55" transform="rotate(-3 49 17)"/>
+                <line x1="27" y1="38" x2="66" y2="38" stroke="#92400E" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+                <line x1="27" y1="49" x2="58" y2="49" stroke="#92400E" stroke-width="2.2" stroke-linecap="round" opacity="0.35"/>
+                <line x1="27" y1="60" x2="49" y2="60" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+            </g>
+        </svg>
+
+        <!-- Bút highlight & thước kẻ trong suốt xanh da trời (Phải trên) -->
+        <svg class="hidden xl:block absolute top-28 right-5 w-24 h-24 opacity-80 dark:opacity-55 drop-shadow-md animate-float-reverse" viewBox="0 0 100 100" fill="none">
+            <defs>
+                <linearGradient id="rulerGrad" x1="15" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95"/>
+                    <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.82"/>
+                </linearGradient>
+                <linearGradient id="penBodyGrad" x1="30" y1="20" x2="70" y2="75" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FBBF24"/>
+                    <stop offset="100%" stop-color="#D97706"/>
+                </linearGradient>
+            </defs>
+            <path d="M18 78V22C18 19 21 17 24 20L80 76C83 79 81 82 78 82H22C19.8 82 18 80.2 18 78Z" fill="url(#rulerGrad)"/>
+            <path d="M30 68V45L53 68H30Z" fill="#FFFFFF" opacity="0.8"/>
+            <g stroke="#0284C7" stroke-width="1.6" stroke-linecap="round" opacity="0.55">
+                <line x1="18" y1="34" x2="25" y2="34"/>
+                <line x1="18" y1="44" x2="23" y2="44"/>
+                <line x1="18" y1="54" x2="25" y2="54"/>
+                <line x1="18" y1="64" x2="23" y2="64"/>
+            </g>
+            <g transform="rotate(36 56 44)">
+                <rect x="48" y="16" width="14" height="46" rx="4" fill="url(#penBodyGrad)"/>
+                <rect x="48" y="16" width="14" height="11" rx="3" fill="#2563EB"/>
+                <path d="M51 62H59L57 69H53L51 62Z" fill="#FEF08A"/>
+            </g>
+        </svg>
+
+        <!-- Cốc gốm xanh đựng bút chì & thước (Trái dưới - thay cây xanh rêu) -->
+        <svg class="hidden xl:block absolute bottom-16 left-6 w-24 h-24 opacity-85 dark:opacity-60 drop-shadow-md animate-float-slow" viewBox="0 0 100 100" fill="none">
+            <defs>
+                <linearGradient id="cupGrad" x1="28" y1="50" x2="72" y2="88" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38BDF8"/>
+                    <stop offset="100%" stop-color="#2563EB"/>
+                </linearGradient>
+            </defs>
+            <ellipse cx="50" cy="88" rx="22" ry="4" fill="#0F172A" opacity="0.08"/>
+            <g class="animate-plant-sway">
+                <!-- Bút chì vàng -->
+                <g transform="rotate(-14 40 48)">
+                    <rect x="35" y="18" width="9" height="42" rx="2" fill="#FBBF24"/>
+                    <polygon points="35,18 44,18 39.5,10" fill="#FDE68A"/>
+                    <polygon points="38,13 41,13 39.5,10" fill="#1E293B"/>
+                </g>
+                <!-- Bút bi xanh -->
+                <g transform="rotate(14 60 48)">
+                    <rect x="55" y="20" width="9" height="40" rx="3" fill="#60A5FA"/>
+                    <rect x="55" y="20" width="9" height="10" rx="2" fill="#1D4ED8"/>
+                </g>
+            </g>
+            <!-- Cốc đựng bút -->
+            <path d="M30 48H70L65 84C64.5 86.5 62.5 88 60 88H40C37.5 88 35.5 86.5 35 84L30 48Z" fill="url(#cupGrad)"/>
+            <rect x="28" y="44" width="44" height="7" rx="3.5" fill="#7DD3FC"/>
+        </svg>
+
+        <!-- Cuốn sách mở xanh dương & dây đánh dấu trang (Phải dưới) -->
+        <svg class="hidden xl:block absolute bottom-16 right-6 w-24 h-24 opacity-80 dark:opacity-55 drop-shadow-md animate-float-slow" viewBox="0 0 100 100" fill="none">
+            <defs>
+                <linearGradient id="pageLeft" x1="12" y1="30" x2="50" y2="75" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="100%" stop-color="#E0F2FE"/>
+                </linearGradient>
+                <linearGradient id="pageRight" x1="50" y1="30" x2="88" y2="75" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F8FAFC"/>
+                    <stop offset="100%" stop-color="#FFFFFF"/>
+                </linearGradient>
+            </defs>
+            <path d="M10 34C23 29 37 31 50 38C63 31 77 29 90 34V74C77 69 63 71 50 78C37 71 23 69 10 74V34Z" fill="#2563EB"/>
+            <path d="M14 30C26 26 38 28 50 35V72C38 65 26 63 14 67V30Z" fill="url(#pageLeft)"/>
+            <path d="M86 30C74 26 62 28 50 35V72C62 65 74 63 86 67V30Z" fill="url(#pageRight)"/>
+            <path d="M63 29V54L67.5 49.5L72 54V28" fill="#F59E0B"/>
+            <g stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" opacity="0.32">
+                <line x1="22" y1="41" x2="41" y2="44"/>
+                <line x1="22" y1="49" x2="41" y2="52"/>
+                <line x1="22" y1="57" x2="36" y2="59"/>
+            </g>
+        </svg>
+
+        <!-- Các hạt ánh sáng trôi nhẹ -->
+        <span class="hidden md:block absolute top-40 left-[14%] w-2 h-2 rounded-full bg-amber-300/60 dark:bg-amber-400/30 animate-mote" style="animation-delay: 0.4s;"></span>
+        <span class="hidden md:block absolute top-64 right-[16%] w-2.5 h-2.5 rounded-full bg-sky-400/50 dark:bg-sky-400/30 animate-mote" style="animation-delay: 1.8s;"></span>
+        <span class="hidden md:block absolute bottom-44 left-[22%] w-1.5 h-1.5 rounded-full bg-blue-400/50 dark:bg-blue-400/25 animate-mote" style="animation-delay: 3.1s;"></span>
+    </div>
 
     <!-- ================= HEADER ================= -->
-    <header class="sticky top-0 z-30 bg-paper-bg/90 dark:bg-charcoal-bg/90 backdrop-blur-md border-b border-paper-border dark:border-charcoal-border">
+    <header class="sticky top-0 z-30 bg-white/55 dark:bg-slate-950/55 backdrop-blur-xl border-b border-white/70 dark:border-white/10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
             <!-- Brand -->
             <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-lg bg-forest text-white flex items-center justify-center shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-sky-500 text-white shadow-md shadow-blue-500/25 flex items-center justify-center shrink-0">
                     <i data-lucide="book-open-check" class="w-5 h-5"></i>
                 </div>
                 <div class="truncate">
@@ -105,7 +597,7 @@
                         Kho Đề THPT
                     </h1>
                 </div>
-                <span class="hidden md:inline-block h-4 w-px bg-paper-border dark:bg-charcoal-border"></span>
+                <span class="hidden md:inline-block h-4 w-px bg-slate-300 dark:bg-white/15"></span>
                 <span class="hidden md:inline-block text-xs font-medium text-paper-muted dark:text-charcoal-muted">
                     Nhật ký ôn thi &amp; lưu trữ đề đã giải
                 </span>
@@ -114,20 +606,20 @@
             <!-- Actions -->
             <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
                 <button id="openDriveModalBtn" type="button"
-                    class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border hover:border-forest text-xs sm:text-sm font-medium text-paper-ink dark:text-charcoal-ink transition-colors">
-                    <span id="driveStatusDot" class="w-2 h-2 rounded-full bg-stone-400"></span>
-                    <i data-lucide="hard-drive" class="w-4 h-4 text-forest dark:text-emerald-400"></i>
+                    class="btn-glass inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium">
+                    <span id="driveStatusDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                    <i data-lucide="hard-drive" class="w-4 h-4 text-blue-600 dark:text-sky-400"></i>
                     <span id="driveBtnLabel" class="hidden sm:inline">Kết nối Drive</span>
                 </button>
 
                 <button id="themeToggleBtn" type="button" aria-label="Đổi chế độ Sáng/Tối"
-                    class="p-2.5 rounded-lg bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border text-paper-muted dark:text-charcoal-muted hover:text-paper-ink dark:hover:text-charcoal-ink transition-colors">
+                    class="btn-glass p-2.5 rounded-xl text-paper-muted dark:text-charcoal-muted hover:text-paper-ink dark:hover:text-charcoal-ink">
                     <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
                     <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
                 </button>
 
                 <button id="openAddModalBtn" type="button"
-                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-forest hover:bg-forest-hover active:scale-[0.99] text-white font-medium text-sm transition-all">
+                    class="btn-glass-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span>Thêm đề mới</span>
                 </button>
@@ -136,39 +628,137 @@
     </header>
 
     <!-- ================= MAIN CONTENT ================= -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-8">
+    <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-8">
 
-        <!-- 1. LỜI NHẮN HÔM NAY (DAILY QUOTE - TỰ ĐỘNG RESET SAU 1 NGÀY) -->
-        <section class="relative rounded-xl bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border shadow-paper p-5 sm:p-6 overflow-hidden">
-            <div class="absolute left-0 top-0 bottom-0 w-1 bg-forest"></div>
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pl-2">
-                <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-forest dark:text-emerald-400">
-                    <i data-lucide="feather" class="w-3.5 h-3.5"></i>
-                    <span>Lời nhắn hôm nay</span>
+        <!-- 1. LỜI NHẮN HÔM NAY & ĐẾM NGƯỢC NGÀY THI THPT -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- Lời nhắn hôm nay (Daily Quote - Tự động reset sau 1 ngày) -->
+            <div class="lg:col-span-7 relative rounded-2xl glass-panel study-card-hover p-5 sm:p-6 overflow-hidden flex flex-col justify-between">
+                <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-blue-600 to-sky-400"></div>
+
+                <!-- Minh họa động mềm mại: Bút máy xanh dương đang viết nét mực & ánh sao -->
+                <svg aria-hidden="true" class="pointer-events-none select-none absolute right-2 bottom-0 w-36 h-28 opacity-90 dark:opacity-80" viewBox="0 0 144 112" fill="none">
+                    <defs>
+                        <linearGradient id="fountainBody" x1="60" y1="18" x2="115" y2="75" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#38BDF8"/>
+                            <stop offset="100%" stop-color="#2563EB"/>
+                        </linearGradient>
+                        <linearGradient id="goldNib" x1="48" y1="68" x2="66" y2="82" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FDE68A"/>
+                            <stop offset="100%" stop-color="#F59E0B"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="104" cy="64" r="36" fill="#38BDF8" opacity="0.10"/>
+                    <path d="M18 92C36 84 48 96 66 88C82 81 94 90 112 83" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" class="animate-ink-flow opacity-65"/>
+                    <path d="M32 52L34 57L39 59L34 61L32 66L30 61L25 59L30 57L32 52Z" fill="#FBBF24" class="animate-sparkle"/>
+                    <g class="animate-pen-glide">
+                        <path d="M106 18L118 30L72 76L60 64L106 18Z" fill="url(#fountainBody)"/>
+                        <path d="M98 26L113 15" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M68 60L76 68" stroke="#FDE68A" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M60 64L72 76L53 84L60 64Z" fill="url(#goldNib)"/>
+                        <line x1="53" y1="84" x2="63" y2="74" stroke="#92400E" stroke-width="1.2"/>
+                    </g>
+                </svg>
+
+                <!-- Tiêu đề & Cụm đồng hồ ngày giờ nổi bật -->
+                <div class="relative z-10 flex flex-wrap items-center justify-between gap-2.5 mb-4 pl-2">
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>Lời nhắn hôm nay</span>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-500/10 dark:bg-sky-400/15 border border-blue-500/20 dark:border-sky-400/25 backdrop-blur-md shadow-sm">
+                        <i data-lucide="clock" class="w-3.5 h-3.5 text-blue-600 dark:text-sky-400"></i>
+                        <span id="dailyTimeText" class="text-xs sm:text-sm font-bold text-blue-700 dark:text-sky-300 tabular-nums tracking-wide">--:--:--</span>
+                        <span class="h-3.5 w-px bg-blue-500/25 dark:bg-sky-400/25"></span>
+                        <span id="dailyDateText" class="text-xs font-semibold text-paper-ink dark:text-charcoal-ink tabular-nums">--/--/----</span>
+                    </div>
                 </div>
-                <div id="dailyQuoteMeta"
-                    class="inline-flex items-center self-start sm:self-auto gap-2 px-3.5 py-1.5 rounded-lg bg-forest-soft dark:bg-forest-darkSoft border border-forest/20 dark:border-emerald-800/70 text-forest dark:text-emerald-300 text-xs sm:text-sm font-semibold tabular-nums shadow-sm">
-                    <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i>
-                    <span id="dailyTimeText" class="font-bold tracking-wide">--:--:--</span>
-                    <span class="opacity-40">|</span>
-                    <span id="dailyDateText">--/--/----</span>
-                </div>
+
+                <blockquote id="dailyQuoteText" class="relative z-10 font-serif italic text-lg sm:text-xl leading-relaxed text-paper-ink dark:text-charcoal-ink pl-2 pr-24 sm:pr-32">
+                    “Đang tải lời nhắn cho hôm nay...”
+                </blockquote>
             </div>
 
-            <blockquote id="dailyQuoteText" class="font-serif italic text-lg sm:text-xl leading-relaxed text-paper-ink dark:text-charcoal-ink pl-2">
-                “Đang tải lời nhắn cho hôm nay...”
-            </blockquote>
+            <!-- Đếm ngược ngày thi THPT -->
+            <div class="lg:col-span-5 relative rounded-2xl glass-panel study-card-hover p-5 sm:p-6 overflow-hidden flex flex-col justify-between">
+                <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-amber-500 to-orange-400"></div>
+
+                <div class="relative z-10 flex items-center justify-between gap-2 pl-2">
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                        <i data-lucide="hourglass" class="w-3.5 h-3.5"></i>
+                        <span id="countdownTitleLabel">Đếm ngược THPT</span>
+                    </div>
+                    <button id="editExamDateBtn" type="button"
+                        class="btn-glass-mini inline-flex items-center gap-1 text-xs font-medium text-paper-muted dark:text-charcoal-muted hover:text-blue-600 dark:hover:text-sky-400">
+                        <i data-lucide="calendar-cog" class="w-3.5 h-3.5"></i>
+                        <span>Đổi ngày</span>
+                    </button>
+                </div>
+
+                <!-- Tách rõ phần số ngày/giờ bên trái và đồng hồ bên phải để không bao giờ bị đè chữ -->
+                <div class="relative z-10 my-3 pl-2 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="flex items-baseline gap-2 flex-wrap">
+                            <span class="text-xs font-medium text-paper-muted dark:text-charcoal-muted">Còn</span>
+                            <span id="countdownDays" class="font-serif text-4xl sm:text-5xl font-bold text-paper-ink dark:text-charcoal-ink tabular-nums leading-none">--</span>
+                            <span class="text-sm font-semibold text-amber-600 dark:text-amber-400">ngày</span>
+                        </div>
+                        <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/12 dark:bg-amber-400/15 border border-amber-500/25 backdrop-blur-md">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                            <span id="countdownSubTime" class="text-xs font-semibold text-amber-700 dark:text-amber-300 tabular-nums">
+                                --g --p --s
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Minh họa động: Đồng hồ để bàn gọn gàng nằm tách biệt bên phải -->
+                    <svg aria-hidden="true" class="shrink-0 select-none w-20 h-20 sm:w-[88px] sm:h-[88px] opacity-95" viewBox="0 0 112 112" fill="none">
+                        <defs>
+                            <linearGradient id="clockRim" x1="22" y1="22" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FBBF24"/>
+                                <stop offset="100%" stop-color="#D97706"/>
+                            </linearGradient>
+                            <radialGradient id="clockFace" cx="50%" cy="40%" r="60%">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="100%" stop-color="#FEF3C7"/>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="56" cy="56" r="40" fill="#F59E0B" opacity="0.10"/>
+                        <path d="M35 84L29 93" stroke="#D97706" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M77 84L83 93" stroke="#D97706" stroke-width="3.2" stroke-linecap="round"/>
+                        <circle cx="56" cy="56" r="30" fill="url(#clockRim)"/>
+                        <circle cx="56" cy="56" r="24" fill="url(#clockFace)"/>
+                        <g stroke="#2563EB" stroke-width="2" stroke-linecap="round" opacity="0.55">
+                            <line x1="56" y1="37" x2="56" y2="40"/>
+                            <line x1="56" y1="72" x2="56" y2="75"/>
+                            <line x1="37" y1="56" x2="40" y2="56"/>
+                            <line x1="72" y1="56" x2="75" y2="56"/>
+                        </g>
+                        <line x1="56" y1="56" x2="66" y2="61" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="56" y1="56" x2="49" y2="44" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+                        <g class="animate-clock-spin">
+                            <line x1="56" y1="56" x2="56" y2="39" stroke="#D97706" stroke-width="1.6" stroke-linecap="round"/>
+                        </g>
+                        <circle cx="56" cy="56" r="2.8" fill="#D97706"/>
+                    </svg>
+                </div>
+
+                <div class="relative z-10 pl-2 pt-3 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between text-xs text-paper-muted dark:text-charcoal-muted">
+                    <span>Ngày thi dự kiến</span>
+                    <span id="countdownTargetDateText" class="font-semibold text-paper-ink dark:text-charcoal-ink">--/--/----</span>
+                </div>
+            </div>
         </section>
 
-        <!-- 2. BẢNG ĐIỀU KHIỂN GỌN GÀNG (4 THẺ CHÍNH) -->
+        <!-- 2. BẢNG ĐIỀU KHIỂN GỌN GÀNG (4 THẺ KÍNH MỜ) -->
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- Thẻ 1: Tổng số đề & Tiến độ mục tiêu -->
-            <div class="rounded-xl bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border shadow-paper p-5 flex flex-col justify-between">
+            <div class="rounded-2xl glass-panel study-card-hover p-5 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-medium text-paper-muted dark:text-charcoal-muted">Tổng đề đã giải</span>
                         <button id="editGoalBtn" type="button"
-                            class="inline-flex items-center gap-1 text-xs font-medium text-forest dark:text-emerald-400 hover:underline">
+                            class="btn-glass-mini inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-sky-400">
                             <i data-lucide="target" class="w-3.5 h-3.5"></i>
                             <span>Sửa mục tiêu</span>
                         </button>
@@ -183,38 +773,38 @@
                         <span>Tiến độ mục tiêu</span>
                         <span id="statGoalPercent" class="font-semibold text-paper-ink dark:text-charcoal-ink">0%</span>
                     </div>
-                    <div class="w-full h-1.5 bg-paper-bg dark:bg-charcoal-bg rounded-full overflow-hidden">
-                        <div id="statGoalBar" class="h-full bg-forest rounded-full transition-all duration-500" style="width: 0%"></div>
+                    <div class="w-full h-1.5 bg-slate-200/80 dark:bg-white/10 rounded-full overflow-hidden">
+                        <div id="statGoalBar" class="h-full bg-gradient-to-r from-blue-600 to-sky-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                     </div>
                 </div>
             </div>
 
             <!-- Thẻ 2: Chuỗi ngày (Streak) & Đề tuần này -->
-            <div class="rounded-xl bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border shadow-paper p-5 flex flex-col justify-between">
+            <div class="rounded-2xl glass-panel study-card-hover p-5 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-medium text-paper-muted dark:text-charcoal-muted">Chuỗi ngày luyện đề</span>
-                        <span class="w-7 h-7 rounded-md bg-ochre-soft dark:bg-ochre-darkSoft text-ochre flex items-center justify-center">
+                        <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
                             <i data-lucide="flame" class="w-4 h-4"></i>
                         </span>
                     </div>
                     <div class="flex items-baseline gap-1.5 mt-2.5">
                         <span id="statStreak" class="font-serif text-3xl font-bold text-paper-ink dark:text-charcoal-ink">0</span>
-                        <span class="text-sm font-medium text-ochre">ngày liên tiếp</span>
+                        <span class="text-sm font-medium text-amber-600 dark:text-amber-400">ngày liên tiếp</span>
                     </div>
                 </div>
-                <div class="mt-4 pt-3 border-t border-paper-border/70 dark:border-charcoal-border flex items-center justify-between text-xs">
+                <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between text-xs">
                     <span class="text-paper-muted dark:text-charcoal-muted">Tuần này đã giải</span>
                     <span id="statWeekCount" class="font-semibold text-paper-ink dark:text-charcoal-ink">0 đề</span>
                 </div>
             </div>
 
             <!-- Thẻ 3: Điểm trung bình -->
-            <div class="rounded-xl bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border shadow-paper p-5 flex flex-col justify-between">
+            <div class="rounded-2xl glass-panel study-card-hover p-5 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-medium text-paper-muted dark:text-charcoal-muted">Điểm trung bình</span>
-                        <span class="w-7 h-7 rounded-md bg-forest-soft dark:bg-forest-darkSoft text-forest dark:text-emerald-400 flex items-center justify-center">
+                        <span class="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-600 dark:text-sky-400 flex items-center justify-center">
                             <i data-lucide="award" class="w-4 h-4"></i>
                         </span>
                     </div>
@@ -223,18 +813,18 @@
                         <span class="text-xs text-paper-muted dark:text-charcoal-muted">/ 10</span>
                     </div>
                 </div>
-                <div class="mt-4 pt-3 border-t border-paper-border/70 dark:border-charcoal-border flex items-center justify-between text-xs">
+                <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between text-xs">
                     <span class="text-paper-muted dark:text-charcoal-muted">Điểm cao nhất</span>
-                    <span id="statMaxScore" class="font-semibold text-forest dark:text-emerald-400">--</span>
+                    <span id="statMaxScore" class="font-semibold text-blue-600 dark:text-sky-400">--</span>
                 </div>
             </div>
 
-            <!-- Thẻ 4: Cấp bậc học tập (Thanh lịch, không màu mè) -->
-            <div class="rounded-xl bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border shadow-paper p-5 flex flex-col justify-between">
+            <!-- Thẻ 4: Cấp bậc học tập -->
+            <div class="rounded-2xl glass-panel study-card-hover p-5 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-medium text-paper-muted dark:text-charcoal-muted">Cấp bậc hiện tại</span>
-                        <span id="rankBadgeTag" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-forest-soft dark:bg-forest-darkSoft text-forest dark:text-emerald-400">
+                        <span id="rankBadgeTag" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/15 text-blue-700 dark:text-sky-300 border border-blue-500/20">
                             Cấp 1
                         </span>
                     </div>
@@ -242,16 +832,51 @@
                         Người Khởi Hành
                     </h2>
                 </div>
-                <p id="rankSubtitle" class="mt-4 pt-3 border-t border-paper-border/70 dark:border-charcoal-border text-xs text-paper-muted dark:text-charcoal-muted">
+                <p id="rankSubtitle" class="mt-4 pt-3 border-t border-slate-200/70 dark:border-white/10 text-xs text-paper-muted dark:text-charcoal-muted">
                     Giải thêm 3 đề để lên cấp tiếp theo.
                 </p>
+            </div>
+        </section>
+
+        <!-- 2.5. LỊCH NHIỆT LUYỆN ĐỀ (HEATMAP KIỂU GITHUB - TÔNG XANH DƯƠNG) -->
+        <section class="rounded-2xl glass-panel p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                    <h3 class="text-sm font-semibold text-paper-ink dark:text-charcoal-ink flex items-center gap-2">
+                        <i data-lucide="calendar-days" class="w-4 h-4 text-blue-600 dark:text-sky-400"></i>
+                        <span>Lịch nhiệt chăm chỉ (12 tháng gần đây)</span>
+                    </h3>
+                    <p id="heatmapSummary" class="text-xs text-paper-muted dark:text-charcoal-muted mt-0.5">
+                        0 đề trong 12 tháng qua • 0 ngày luyện đề
+                    </p>
+                </div>
+                <div class="flex items-center gap-1.5 text-[11px] text-paper-muted dark:text-charcoal-muted">
+                    <span>Ít</span>
+                    <span class="w-3 h-3 rounded-[3px] bg-slate-200/90 dark:bg-white/10 inline-block"></span>
+                    <span class="w-3 h-3 rounded-[3px] bg-[#BAE6FD] dark:bg-[#0C4A6E] inline-block"></span>
+                    <span class="w-3 h-3 rounded-[3px] bg-[#38BDF8] dark:bg-[#0284C7] inline-block"></span>
+                    <span class="w-3 h-3 rounded-[3px] bg-[#2563EB] dark:bg-[#38BDF8] inline-block"></span>
+                    <span class="w-3 h-3 rounded-[3px] bg-[#1D4ED8] dark:bg-[#7DD3FC] inline-block"></span>
+                    <span>Nhiều</span>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto pb-2">
+                <div id="heatmapContainer" class="inline-block min-w-max">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <div class="mt-2 pt-2.5 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2 text-xs text-paper-muted dark:text-charcoal-muted">
+                <span id="heatmapHoverInfo">Di chuột hoặc chạm vào một ô ngày để xem chi tiết số đề đã giải.</span>
+                <span class="hidden sm:inline text-[11px] opacity-80">Viền cam: Hôm nay</span>
             </div>
         </section>
 
         <!-- 3. BIỂU ĐỒ TỐI GIẢN -->
         <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <!-- Biểu đồ cột: Số đề theo môn -->
-            <div class="rounded-xl bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border shadow-paper p-5 flex flex-col">
+            <div class="rounded-2xl glass-panel p-5 flex flex-col">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-sm font-semibold text-paper-ink dark:text-charcoal-ink">Số lượng đề theo môn</h3>
                     <span class="text-xs text-paper-muted dark:text-charcoal-muted">Phân bổ môn học</span>
@@ -263,7 +888,7 @@
             </div>
 
             <!-- Biểu đồ đường: Xu hướng điểm số -->
-            <div class="rounded-xl bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border shadow-paper p-5 flex flex-col">
+            <div class="rounded-2xl glass-panel p-5 flex flex-col">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-sm font-semibold text-paper-ink dark:text-charcoal-ink">Xu hướng điểm số</h3>
                     <span class="text-xs text-paper-muted dark:text-charcoal-muted">10 đề gần nhất</span>
@@ -292,10 +917,10 @@
                     <div class="relative sm:w-64">
                         <i data-lucide="search" class="w-4 h-4 text-paper-muted dark:text-charcoal-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                         <input id="searchInput" type="text" placeholder="Tìm tên đề hoặc ghi chú..."
-                            class="w-full pl-9 pr-3.5 py-2 rounded-lg bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border text-sm focus:outline-none focus:border-forest transition-colors">
+                            class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white/60 dark:bg-white/10 backdrop-blur-md border border-white/80 dark:border-white/15 text-sm focus:outline-none focus:border-blue-500 transition-colors">
                     </div>
                     <select id="sortSelect"
-                        class="px-3 py-2 rounded-lg bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border text-sm text-paper-ink dark:text-charcoal-ink focus:outline-none focus:border-forest">
+                        class="px-3 py-2 rounded-xl bg-white/60 dark:bg-slate-900/70 backdrop-blur-md border border-white/80 dark:border-white/15 text-sm text-paper-ink dark:text-charcoal-ink focus:outline-none focus:border-blue-500">
                         <option value="newest">Mới nhất trước</option>
                         <option value="score_desc">Điểm cao nhất</option>
                         <option value="score_asc">Điểm thấp nhất</option>
@@ -314,9 +939,72 @@
             </div>
 
             <!-- Trạng thái trống -->
-            <div id="emptyState" class="hidden rounded-xl bg-paper-card dark:bg-charcoal-card border border-dashed border-paper-border dark:border-charcoal-border p-10 sm:p-14 text-center">
-                <div class="w-12 h-12 mx-auto rounded-lg bg-forest-soft dark:bg-forest-darkSoft text-forest dark:text-emerald-400 flex items-center justify-center mb-4">
-                    <i data-lucide="file-text" class="w-6 h-6"></i>
+            <div id="emptyState" class="hidden rounded-2xl glass-panel border-dashed p-10 sm:p-14 text-center">
+                <!-- Minh họa động cao cấp: Góc bàn học bên cửa sổ sáng (Xanh dương & Hổ phách) -->
+                <div class="relative w-64 h-40 mx-auto mb-5 flex items-center justify-center">
+                    <svg class="w-64 h-40 drop-shadow-sm" viewBox="0 0 260 160" fill="none">
+                        <defs>
+                            <linearGradient id="skyGrad" x1="90" y1="14" x2="90" y2="96" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#BAE6FD"/>
+                                <stop offset="100%" stop-color="#EFF6FF"/>
+                            </linearGradient>
+                            <linearGradient id="lampBeam" x1="56" y1="54" x2="56" y2="138" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.52"/>
+                                <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+                            </linearGradient>
+                            <linearGradient id="deskWood" x1="20" y1="136" x2="240" y2="136" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#CBD5E1"/>
+                                <stop offset="50%" stop-color="#94A3B8"/>
+                                <stop offset="100%" stop-color="#CBD5E1"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Khung cửa sổ phía sau bàn học -->
+                        <rect x="86" y="14" width="96" height="82" rx="10" fill="url(#skyGrad)"/>
+                        <g class="animate-cloud-drift">
+                            <path d="M106 44C106 40.5 108.8 38 112.2 38C113.5 34.5 117 32 121 32C126 32 130 35.8 130.4 40.6C133 41 135 43.2 135 45.8C135 48.6 132.8 50.8 130 50.8H110.5C108 50.8 106 48.6 106 44Z" fill="#FFFFFF" opacity="0.92"/>
+                            <path d="M148 64C148 61.5 150 59.5 152.5 59.5C153.6 57 156 55.5 159 55.5C162.5 55.5 165.4 58.2 165.8 61.5C167.8 61.8 169 63.4 169 65.2C169 67.2 167.4 68.8 165.4 68.8H151.5C149.6 68.8 148 67 148 64Z" fill="#FFFFFF" opacity="0.78"/>
+                        </g>
+                        <circle cx="158" cy="34" r="9" fill="#FBBF24" opacity="0.92"/>
+                        <rect x="86" y="14" width="96" height="82" rx="10" stroke="#E2E8F0" stroke-width="3.5"/>
+                        <line x1="134" y1="14" x2="134" y2="96" stroke="#E2E8F0" stroke-width="3"/>
+                        <line x1="86" y1="56" x2="182" y2="56" stroke="#E2E8F0" stroke-width="3"/>
+
+                        <!-- Mặt bàn -->
+                        <rect x="20" y="134" width="220" height="8" rx="4" fill="url(#deskWood)"/>
+
+                        <!-- Đèn bàn học xanh dương tỏa sáng ấm -->
+                        <polygon points="58,54 102,134 22,134" fill="url(#lampBeam)" class="animate-lamp-glow"/>
+                        <path d="M34 134H66C66 128 59 124 50 124C41 124 34 128 34 134Z" fill="#2563EB"/>
+                        <path d="M48 124L36 86L60 52" stroke="#2563EB" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="36" cy="86" r="3.5" fill="#FBBF24"/>
+                        <path d="M51 44L72 56L62 66C56 68 48 64 46 57L51 44Z" fill="#F59E0B"/>
+
+                        <!-- Quyển vở mở bồng bềnh nhẹ ở giữa -->
+                        <g class="animate-float-slow">
+                            <ellipse cx="134" cy="133" rx="46" ry="4" fill="#0F172A" opacity="0.08"/>
+                            <path d="M88 94C103 88 119 90 134 99C149 90 165 88 180 94V128C165 122 149 124 134 133C119 124 103 122 88 128V94Z" fill="#2563EB"/>
+                            <path d="M91 91C105 86 120 88 134 96V129C120 121 105 119 91 124V91Z" fill="#EFF6FF"/>
+                            <path d="M177 91C163 86 148 88 134 96V129C148 121 163 119 177 124V91Z" fill="#FFFFFF"/>
+                            <path d="M153 89V110L157 106L161 110V88" fill="#F59E0B"/>
+                            <g stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" opacity="0.35">
+                                <line x1="100" y1="102" x2="124" y2="106"/>
+                                <line x1="100" y1="110" x2="124" y2="114"/>
+                                <line x1="144" y1="114" x2="167" y2="110"/>
+                            </g>
+                        </g>
+
+                        <!-- Cốc trà gốm bốc khói bên phải -->
+                        <path d="M204 98C201 92 207 87 204 81" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" opacity="0.65" class="animate-steam-1"/>
+                        <path d="M213 98C210 92 216 87 213 81" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity="0.65" class="animate-steam-2"/>
+                        <path d="M195 106H222V125C222 130 218 134 213 134H204C199 134 195 130 195 125V106Z" fill="#E0F2FE"/>
+                        <path d="M222 111H226C229.5 111 232 113.5 232 117C232 120.5 229.5 123 226 123H222" stroke="#7DD3FC" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="195" y="114" width="27" height="7" fill="#38BDF8" opacity="0.25"/>
+
+                        <!-- Hạt sáng lấp lánh -->
+                        <path d="M68 28L70 33L75 35L70 37L68 42L66 37L61 35L66 33L68 28Z" fill="#FBBF24" class="animate-sparkle"/>
+                        <circle cx="204" cy="48" r="3" fill="#38BDF8" opacity="0.5" class="animate-sparkle"/>
+                    </svg>
                 </div>
                 <h3 id="emptyStateTitle" class="font-serif text-lg font-bold text-paper-ink dark:text-charcoal-ink">
                     Chưa có đề thi nào trong sổ tay
@@ -326,14 +1014,9 @@
                 </p>
                 <div id="emptyStateActions" class="mt-6 flex flex-wrap items-center justify-center gap-3">
                     <button id="emptyAddBtn" type="button"
-                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-forest hover:bg-forest-hover text-white font-medium text-sm transition-colors">
+                        class="btn-glass-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-sm">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         <span>Thêm đề đầu tiên</span>
-                    </button>
-                    <button id="seedSampleBtn" type="button"
-                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-paper-bg dark:bg-charcoal-bg border border-paper-border dark:border-charcoal-border hover:border-forest text-paper-ink dark:text-charcoal-ink font-medium text-sm transition-colors">
-                        <i data-lucide="book-copy" class="w-4 h-4"></i>
-                        <span>Nạp dữ liệu mẫu (5 đề)</span>
                     </button>
                 </div>
             </div>
@@ -341,24 +1024,19 @@
     </main>
 
     <!-- ================= FOOTER ================= -->
-    <footer class="border-t border-paper-border dark:border-charcoal-border bg-paper-card dark:bg-charcoal-card mt-12">
+    <footer class="relative z-10 border-t border-white/70 dark:border-white/10 bg-white/50 dark:bg-slate-950/50 backdrop-blur-xl mt-12">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-xs text-paper-muted dark:text-charcoal-muted text-center sm:text-left">
                 Dữ liệu và file PDF được lưu cục bộ trên trình duyệt của bạn (IndexedDB).
             </p>
-            <div class="flex flex-wrap items-center justify-center gap-2">
-                <button id="footerSeedBtn" type="button"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-paper-border dark:border-charcoal-border hover:border-forest text-xs font-medium text-paper-ink dark:text-charcoal-ink transition-colors">
-                    <i data-lucide="book-copy" class="w-3.5 h-3.5"></i>
-                    <span>Nạp dữ liệu mẫu</span>
-                </button>
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
                 <button id="exportJsonBtn" type="button"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-paper-border dark:border-charcoal-border hover:border-forest text-xs font-medium text-paper-ink dark:text-charcoal-ink transition-colors">
-                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    class="btn-glass inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium">
+                    <i data-lucide="download" class="w-3.5 h-3.5 text-blue-600 dark:text-sky-400"></i>
                     <span>Xuất JSON</span>
                 </button>
                 <button id="clearAllBtn" type="button"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-paper-border dark:border-charcoal-border hover:border-red-500 hover:text-red-600 dark:hover:text-red-400 text-xs font-medium text-paper-muted dark:text-charcoal-muted transition-colors">
+                    class="btn-glass-danger inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     <span>Xóa tất cả</span>
                 </button>
@@ -367,9 +1045,9 @@
     </footer>
 
     <!-- ================= MODAL: THÊM / SỬA ĐỀ ================= -->
-    <div id="examModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
-        <div class="bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border rounded-xl w-full max-w-xl max-h-[92vh] overflow-y-auto shadow-xl">
-            <div class="sticky top-0 bg-paper-card dark:bg-charcoal-card px-6 py-4 border-b border-paper-border dark:border-charcoal-border flex items-center justify-between z-10">
+    <div id="examModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-sm">
+        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-white/80 dark:border-white/15 rounded-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-6 py-4 border-b border-slate-200 dark:border-white/10 flex items-center justify-between z-10">
                 <h3 id="examModalTitle" class="font-serif text-lg font-bold text-paper-ink dark:text-charcoal-ink">Thêm đề thi mới</h3>
                 <button id="closeExamModalBtn" type="button" class="p-1.5 rounded-lg text-paper-muted hover:text-paper-ink dark:hover:text-charcoal-ink">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -464,11 +1142,11 @@
 
                 <div class="flex items-center justify-end gap-2.5 pt-2">
                     <button id="cancelExamModalBtn" type="button"
-                        class="px-4 py-2 rounded-lg border border-paper-border dark:border-charcoal-border text-sm font-medium text-paper-ink dark:text-charcoal-ink hover:bg-paper-bg dark:hover:bg-charcoal-bg">
+                        class="btn-glass px-4 py-2 rounded-xl text-sm font-medium">
                         Hủy
                     </button>
                     <button id="saveExamSubmitBtn" type="submit"
-                        class="px-5 py-2 rounded-lg bg-forest hover:bg-forest-hover disabled:opacity-60 text-white text-sm font-medium transition-colors">
+                        class="btn-glass-primary px-5 py-2 rounded-xl disabled:opacity-60 text-sm font-medium">
                         Lưu vào sổ tay
                     </button>
                 </div>
@@ -487,17 +1165,17 @@
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                     <a id="previewDriveBtn" href="#" target="_blank" rel="noopener noreferrer"
-                        class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-forest/30 bg-forest-soft dark:bg-forest-darkSoft text-forest dark:text-emerald-300 hover:border-forest text-xs font-medium">
+                        class="btn-glass hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-forest dark:text-emerald-300 text-xs font-medium">
                         <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">Mở trên Drive</span>
                     </a>
                     <button id="previewOpenTabBtn" type="button"
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-paper-border dark:border-charcoal-border hover:border-forest text-xs font-medium">
+                        class="btn-glass inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium">
                         <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">Mở tab mới</span>
                     </button>
                     <button id="previewDownloadBtn" type="button"
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-forest hover:bg-forest-hover text-white text-xs font-medium">
+                        class="btn-glass-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium">
                         <i data-lucide="download" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">Tải PDF</span>
                     </button>
@@ -546,7 +1224,7 @@
                         <textarea id="previewNotesTextarea" rows="7" placeholder="Ghi lại lỗi sai hoặc kiến thức cần nhớ..."
                             class="w-full flex-1 p-3 rounded-lg bg-paper-bg dark:bg-charcoal-bg border border-paper-border dark:border-charcoal-border text-sm focus:outline-none focus:border-forest resize-none"></textarea>
                         <button id="saveQuickNoteBtn" type="button"
-                            class="mt-3 w-full py-2.5 rounded-lg bg-forest hover:bg-forest-hover text-white text-sm font-medium transition-colors">
+                            class="btn-glass-primary mt-3 w-full py-2.5 rounded-xl text-sm font-medium">
                             Lưu ghi chú
                         </button>
                     </div>
@@ -564,8 +1242,32 @@
                 <input id="goalInput" type="number" min="1" max="1000" required
                     class="w-full px-3.5 py-2 rounded-lg bg-paper-card dark:bg-charcoal-bg border border-paper-border dark:border-charcoal-border text-sm focus:outline-none focus:border-forest">
                 <div class="flex justify-end gap-2">
-                    <button id="cancelGoalBtn" type="button" class="px-4 py-2 rounded-lg border border-paper-border dark:border-charcoal-border text-sm font-medium">Hủy</button>
-                    <button type="submit" class="px-4 py-2 rounded-lg bg-forest hover:bg-forest-hover text-white text-sm font-medium">Lưu mục tiêu</button>
+                    <button id="cancelGoalBtn" type="button" class="btn-glass px-4 py-2 rounded-xl text-sm font-medium">Hủy</button>
+                    <button type="submit" class="btn-glass-primary px-4 py-2 rounded-xl text-sm font-medium">Lưu mục tiêu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: CHỈNH SỬA NGÀY THI THPT ================= -->
+    <div id="examDateModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+        <div class="bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border rounded-xl w-full max-w-sm p-6 shadow-xl">
+            <h3 class="font-serif text-lg font-bold text-paper-ink dark:text-charcoal-ink">Cài đặt ngày thi THPT</h3>
+            <p class="text-xs text-paper-muted dark:text-charcoal-muted mt-1 mb-4">Chọn ngày thi mục tiêu để hệ thống tự động đếm ngược.</p>
+            <form id="examDateForm" class="space-y-4">
+                <div>
+                    <label for="examTargetNameInput" class="block text-xs font-semibold text-paper-ink dark:text-charcoal-ink mb-1.5">Tên kỳ thi</label>
+                    <input id="examTargetNameInput" type="text" required placeholder="VD: Kỳ thi THPT 2027"
+                        class="w-full px-3.5 py-2 rounded-lg bg-paper-card dark:bg-charcoal-bg border border-paper-border dark:border-charcoal-border text-sm focus:outline-none focus:border-forest">
+                </div>
+                <div>
+                    <label for="examTargetDateInput" class="block text-xs font-semibold text-paper-ink dark:text-charcoal-ink mb-1.5">Ngày thi</label>
+                    <input id="examTargetDateInput" type="date" required
+                        class="w-full px-3.5 py-2 rounded-lg bg-paper-card dark:bg-charcoal-bg border border-paper-border dark:border-charcoal-border text-sm focus:outline-none focus:border-forest">
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button id="cancelExamDateBtn" type="button" class="btn-glass px-4 py-2 rounded-xl text-sm font-medium">Hủy</button>
+                    <button type="submit" class="btn-glass-primary px-4 py-2 rounded-xl text-sm font-medium">Lưu ngày thi</button>
                 </div>
             </form>
         </div>
@@ -577,18 +1279,70 @@
             <h3 id="confirmModalTitle" class="font-serif text-lg font-bold text-paper-ink dark:text-charcoal-ink">Xác nhận xóa</h3>
             <p id="confirmModalDesc" class="text-sm text-paper-muted dark:text-charcoal-muted mt-1.5"></p>
             <div class="flex justify-end gap-2 mt-6">
-                <button id="cancelConfirmBtn" type="button" class="px-4 py-2 rounded-lg border border-paper-border dark:border-charcoal-border text-sm font-medium">Hủy</button>
-                <button id="okConfirmBtn" type="button" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-sm font-medium">Xóa</button>
+                <button id="cancelConfirmBtn" type="button" class="btn-glass px-4 py-2 rounded-xl text-sm font-medium">Hủy</button>
+                <button id="okConfirmBtn" type="button" class="btn-glass-danger px-4 py-2 rounded-xl disabled:opacity-60 text-sm font-medium">Xóa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: CHỈNH SỬA MỤC TIÊU ================= -->
+    <div id="goalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-sm">
+        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-white/80 dark:border-white/15 rounded-2xl w-full max-w-sm p-6 shadow-2xl">
+            <h3 class="font-serif text-lg font-bold text-paper-ink dark:text-charcoal-ink">Đặt mục tiêu luyện đề</h3>
+            <p class="text-xs text-paper-muted dark:text-charcoal-muted mt-1 mb-4">Nhập tổng số đề THPT bạn muốn hoàn thành.</p>
+            <form id="goalForm" class="space-y-4">
+                <input id="goalInput" type="number" min="1" max="1000" required
+                    class="w-full px-3.5 py-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-white/15 text-sm focus:outline-none focus:border-blue-500">
+                <div class="flex justify-end gap-2">
+                    <button id="cancelGoalBtn" type="button" class="btn-glass px-4 py-2 rounded-xl text-sm font-medium">Hủy</button>
+                    <button type="submit" class="btn-glass-primary px-4 py-2 rounded-xl text-sm font-medium">Lưu mục tiêu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: CHỈNH SỬA NGÀY THI THPT ================= -->
+    <div id="examDateModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-sm">
+        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-white/80 dark:border-white/15 rounded-2xl w-full max-w-sm p-6 shadow-2xl">
+            <h3 class="font-serif text-lg font-bold text-paper-ink dark:text-charcoal-ink">Cài đặt ngày thi THPT</h3>
+            <p class="text-xs text-paper-muted dark:text-charcoal-muted mt-1 mb-4">Chọn ngày thi mục tiêu để hệ thống tự động đếm ngược.</p>
+            <form id="examDateForm" class="space-y-4">
+                <div>
+                    <label for="examTargetNameInput" class="block text-xs font-semibold text-paper-ink dark:text-charcoal-ink mb-1.5">Tên kỳ thi</label>
+                    <input id="examTargetNameInput" type="text" required placeholder="VD: Kỳ thi THPT 2027"
+                        class="w-full px-3.5 py-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-white/15 text-sm focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label for="examTargetDateInput" class="block text-xs font-semibold text-paper-ink dark:text-charcoal-ink mb-1.5">Ngày thi</label>
+                    <input id="examTargetDateInput" type="date" required
+                        class="w-full px-3.5 py-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-white/15 text-sm focus:outline-none focus:border-blue-500">
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button id="cancelExamDateBtn" type="button" class="btn-glass px-4 py-2 rounded-xl text-sm font-medium">Hủy</button>
+                    <button type="submit" class="btn-glass-primary px-4 py-2 rounded-xl text-sm font-medium">Lưu ngày thi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: XÁC NHẬN XÓA ================= -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-sm">
+        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-white/80 dark:border-white/15 rounded-2xl w-full max-w-sm p-6 shadow-2xl">
+            <h3 id="confirmModalTitle" class="font-serif text-lg font-bold text-paper-ink dark:text-charcoal-ink">Xác nhận xóa</h3>
+            <p id="confirmModalDesc" class="text-sm text-paper-muted dark:text-charcoal-muted mt-1.5"></p>
+            <div class="flex justify-end gap-2 mt-6">
+                <button id="cancelConfirmBtn" type="button" class="btn-glass px-4 py-2 rounded-xl text-sm font-medium">Hủy</button>
+                <button id="okConfirmBtn" type="button" class="btn-glass-danger px-4 py-2 rounded-xl disabled:opacity-60 text-sm font-medium">Xóa</button>
             </div>
         </div>
     </div>
 
     <!-- ================= MODAL: KẾT NỐI GOOGLE DRIVE ================= -->
-    <div id="driveModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-[2px]">
-        <div class="bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border rounded-xl w-full max-w-xl max-h-[92vh] overflow-y-auto shadow-xl">
-            <div class="sticky top-0 bg-paper-card dark:bg-charcoal-card px-6 py-4 border-b border-paper-border dark:border-charcoal-border flex items-center justify-between z-10">
+    <div id="driveModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-sm">
+        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-white/80 dark:border-white/15 rounded-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-6 py-4 border-b border-slate-200 dark:border-white/10 flex items-center justify-between z-10">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-forest-soft dark:bg-forest-darkSoft text-forest dark:text-emerald-400 flex items-center justify-center">
+                    <div class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-600 dark:text-sky-400 flex items-center justify-center">
                         <i data-lucide="hard-drive" class="w-4 h-4"></i>
                     </div>
                     <div>
@@ -671,7 +1425,7 @@
                         <div class="flex items-center justify-between mb-1.5">
                             <span class="font-semibold text-paper-ink dark:text-charcoal-ink">Mã Google Apps Script (dán ở bước 2 Phần B):</span>
                             <button id="copyAppsScriptBtn" type="button"
-                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-forest text-white text-[11px] font-medium hover:bg-forest-hover">
+                                class="btn-glass-primary inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium">
                                 <i data-lucide="copy" class="w-3 h-3"></i>
                                 <span>Sao chép mã</span>
                             </button>
@@ -687,16 +1441,16 @@
 
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-paper-border dark:border-charcoal-border">
                     <button id="disconnectDriveBtn" type="button"
-                        class="hidden px-3 py-2 rounded-lg text-xs font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40">
+                        class="btn-glass-danger hidden px-3 py-2 rounded-xl text-xs font-medium">
                         Ngắt kết nối
                     </button>
                     <div class="flex items-center gap-2 ml-auto">
                         <button id="skipDriveBtn" type="button"
-                            class="px-4 py-2 rounded-lg border border-paper-border dark:border-charcoal-border text-sm font-medium text-paper-ink dark:text-charcoal-ink hover:bg-paper-bg dark:hover:bg-charcoal-bg">
+                            class="btn-glass px-4 py-2 rounded-xl text-sm font-medium">
                             Để sau (Lưu trên máy)
                         </button>
                         <button type="submit"
-                            class="px-4 py-2 rounded-lg bg-forest hover:bg-forest-hover text-white text-sm font-medium transition-colors">
+                            class="btn-glass-primary px-4 py-2 rounded-xl text-sm font-medium">
                             Lưu &amp; Kết nối
                         </button>
                     </div>
@@ -714,16 +1468,16 @@
          * 1. CẤU HÌNH MÔN HỌC, CẤP BẬC & 36 CÂU ĐỘNG LỰC ÔN THI THPT
          */
         const SUBJECTS = [
-            { id: 'Toán', name: 'Toán', color: '#1B5E4B', pill: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' },
-            { id: 'Vật lí', name: 'Vật lí', color: '#2B6CB0', pill: 'bg-sky-50 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300' },
-            { id: 'Hóa học', name: 'Hóa học', color: '#2F855A', pill: 'bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300' },
-            { id: 'Sinh học', name: 'Sinh học', color: '#4D7C0F', pill: 'bg-lime-50 text-lime-800 dark:bg-lime-950/60 dark:text-lime-300' },
-            { id: 'Ngữ văn', name: 'Ngữ văn', color: '#B45309', pill: 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' },
-            { id: 'Tiếng Anh', name: 'Tiếng Anh', color: '#9F1239', pill: 'bg-rose-50 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300' },
-            { id: 'Lịch sử', name: 'Lịch sử', color: '#9A3412', pill: 'bg-orange-50 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300' },
-            { id: 'Địa lí', name: 'Địa lí', color: '#0E7490', pill: 'bg-cyan-50 text-cyan-800 dark:bg-cyan-950/60 dark:text-cyan-300' },
-            { id: 'GDKT&PL', name: 'GDKT&PL', color: '#57534E', pill: 'bg-stone-100 text-stone-800 dark:bg-stone-800 dark:text-stone-300' },
-            { id: 'Tin học', name: 'Tin học', color: '#334155', pill: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300' }
+            { id: 'Toán', name: 'Toán', color: '#2563EB', pill: 'bg-blue-500/12 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300' },
+            { id: 'Vật lí', name: 'Vật lí', color: '#0284C7', pill: 'bg-sky-500/12 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300' },
+            { id: 'Hóa học', name: 'Hóa học', color: '#0891B2', pill: 'bg-cyan-500/12 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-300' },
+            { id: 'Sinh học', name: 'Sinh học', color: '#0D9488', pill: 'bg-teal-500/12 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300' },
+            { id: 'Ngữ văn', name: 'Ngữ văn', color: '#D97706', pill: 'bg-amber-500/12 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300' },
+            { id: 'Tiếng Anh', name: 'Tiếng Anh', color: '#E11D48', pill: 'bg-rose-500/12 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300' },
+            { id: 'Lịch sử', name: 'Lịch sử', color: '#EA580C', pill: 'bg-orange-500/12 text-orange-700 dark:bg-orange-500/20 dark:text-orange-300' },
+            { id: 'Địa lí', name: 'Địa lí', color: '#0369A1', pill: 'bg-sky-600/12 text-sky-800 dark:bg-sky-600/20 dark:text-sky-300' },
+            { id: 'GDKT&PL', name: 'GDKT&PL', color: '#475569', pill: 'bg-slate-500/12 text-slate-700 dark:bg-slate-500/20 dark:text-slate-300' },
+            { id: 'Tin học', name: 'Tin học', color: '#1D4ED8', pill: 'bg-indigo-500/12 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300' }
         ];
 
         const RANKS = [
@@ -834,12 +1588,22 @@
         /**
          * 3. TRẠNG THÁI ỨNG DỤNG
          */
+        function getDefaultExamDate() {
+            const now = new Date();
+            const year = (now.getMonth() > 5 || (now.getMonth() === 5 && now.getDate() > 11))
+                ? now.getFullYear() + 1
+                : now.getFullYear();
+            return `${year}-06-11`;
+        }
+
         const state = {
             exams: [],
             filterSubject: 'ALL',
             searchQuery: '',
             sortBy: 'newest',
             goal: Number(localStorage.getItem('khode_goal')) || 50,
+            examTargetDate: localStorage.getItem('khode_exam_target_date') || getDefaultExamDate(),
+            examTargetName: localStorage.getItem('khode_exam_target_name') || `Kỳ thi THPT ${getDefaultExamDate().slice(0, 4)}`,
             driveFolderUrl: localStorage.getItem('khode_drive_folder_url') || '',
             driveFolderId: localStorage.getItem('khode_drive_folder_id') || '',
             driveScriptUrl: localStorage.getItem('khode_drive_script_url') || '',
@@ -1040,6 +1804,37 @@
             if (dateEl && dateEl.textContent !== dateStr) dateEl.textContent = dateStr;
         }
 
+        function updateCountdownUI() {
+            const titleEl = document.getElementById('countdownTitleLabel');
+            const daysEl = document.getElementById('countdownDays');
+            const subTimeEl = document.getElementById('countdownSubTime');
+            const targetTextEl = document.getElementById('countdownTargetDateText');
+            if (!daysEl) return;
+
+            titleEl.textContent = state.examTargetName || 'Đếm ngược THPT';
+            targetTextEl.textContent = formatDateVN(state.examTargetDate);
+
+            const [y, m, d] = (state.examTargetDate || getDefaultExamDate()).split('-').map(Number);
+            const target = new Date(y, (m || 6) - 1, d || 11, 7, 30, 0); // 07:30 sáng ngày thi
+            const now = new Date();
+            const diff = target.getTime() - now.getTime();
+
+            if (diff <= 0) {
+                daysEl.textContent = '0';
+                subTimeEl.textContent = 'Đã đến ngày thi! Chúc bạn thật bình tĩnh & tự tin!';
+                return;
+            }
+
+            const totalSeconds = Math.floor(diff / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const mins = Math.floor((totalSeconds % 3600) / 60);
+            const secs = totalSeconds % 60;
+
+            daysEl.textContent = String(days);
+            subTimeEl.textContent = `${String(hours).padStart(2, '0')}g ${String(mins).padStart(2, '0')}p ${String(secs).padStart(2, '0')}s`;
+        }
+
         /**
          * 5. CÁC HÀM TIỆN ÍCH (HELPER FUNCTIONS)
          */
@@ -1092,52 +1887,25 @@
             }, 3000);
         }
 
-        // Tạo file PDF hợp lệ tối giản cho dữ liệu mẫu (không cần server)
-        function createMinimalPdfBlob(title, subtitle) {
-            const toAscii = (s) => String(s || '')
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/đ/g, 'd').replace(/Đ/g, 'D')
-                .replace(/[^\x20-\x7E]/g, '')
-                .replace(/([()\\])/g, '\\$1');
-
-            const line1 = toAscii(title).slice(0, 72);
-            const line2 = toAscii(subtitle).slice(0, 80);
-            const contentStream = [
-                'BT',
-                '/F1 16 Tf',
-                '50 750 Td',
-                `(${line1}) Tj`,
-                '/F1 11 Tf',
-                '0 -28 Td',
-                `(${line2}) Tj`,
-                '0 -26 Td',
-                '(Tai lieu mau trong Kho De THPT - Nhat Ky Chinh Phuc.) Tj',
-                'ET'
-            ].join('\n');
-
-            const objects = [
-                '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
-                '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
-                '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n',
-                `4 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}\nendstream\nendobj\n`,
-                '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n'
-            ];
-
-            let pdf = '%PDF-1.4\n';
-            const offsets = [0];
-            for (const obj of objects) {
-                offsets.push(pdf.length);
-                pdf += obj;
+        function launchPaperConfetti() {
+            const colors = ['#2563EB', '#38BDF8', '#F59E0B', '#FB7185', '#60A5FA'];
+            const originX = window.innerWidth / 2;
+            const originY = window.innerHeight * 0.35;
+            for (let i = 0; i < 28; i++) {
+                const piece = document.createElement('span');
+                piece.className = 'paper-confetti';
+                const size = 6 + Math.random() * 6;
+                piece.style.width = `${size}px`;
+                piece.style.height = `${size * 0.65}px`;
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.left = `${originX}px`;
+                piece.style.top = `${originY}px`;
+                piece.style.setProperty('--tx', `${(Math.random() - 0.5) * 340}px`);
+                piece.style.setProperty('--ty', `${(Math.random() - 0.35) * 280 + 80}px`);
+                piece.style.setProperty('--rot', `${(Math.random() - 0.5) * 720}deg`);
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 1300);
             }
-            const xrefOffset = pdf.length;
-            pdf += `xref\n0 ${objects.length + 1}\n`;
-            pdf += '0000000000 65535 f \n';
-            for (let i = 1; i < offsets.length; i++) {
-                pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
-            }
-            pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
-            return new Blob([pdf], { type: 'application/pdf' });
         }
 
         /**
@@ -1219,130 +1987,272 @@
                 : 'Bạn đã đạt cấp bậc cao nhất. Tiếp tục giữ vững phong độ nhé!';
         }
 
-        function renderCharts() {
-            const isDark = document.documentElement.classList.contains('dark');
-            const textColor = isDark ? '#A39E93' : '#6B665E';
-            const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(31,29,26,0.06)';
+        function renderHeatmap() {
+            const container = document.getElementById('heatmapContainer');
+            const summaryEl = document.getElementById('heatmapSummary');
+            const hoverEl = document.getElementById('heatmapHoverInfo');
+            if (!container) return;
 
-            // 1. Biểu đồ số đề theo môn
-            const subCanvas = document.getElementById('subjectChart');
-            const subEmpty = document.getElementById('subjectChartEmpty');
+            // Đếm số đề theo từng ngày (YYYY-MM-DD)
+            const countMap = {};
+            state.exams.forEach(e => {
+                if (e.date) countMap[e.date] = (countMap[e.date] || 0) + 1;
+            });
+
+            // Tạo khung 53 tuần kết thúc vào Chủ nhật của tuần hiện tại
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const todayStr = getLocalDateStr(today);
+            const dayOfWeek = today.getDay(); // 0=CN, 1=T2 ... 6=T7
+            const daysUntilSunday = dayOfWeek === 0 ? 0 : 7 - dayOfWeek;
+            const endDate = new Date(today);
+            endDate.setDate(today.getDate() + daysUntilSunday);
+
+            const totalWeeks = 53;
+            const startDate = new Date(endDate);
+            startDate.setDate(endDate.getDate() - (totalWeeks * 7 - 1));
+
+            let totalExamsInPeriod = 0;
+            let activeDaysInPeriod = 0;
+            const weeks = [];
+            const monthLabels = [];
+            let lastMonth = -1;
+
+            const cursor = new Date(startDate);
+            for (let w = 0; w < totalWeeks; w++) {
+                const weekDays = [];
+                let labelForWeek = '';
+                for (let d = 0; d < 7; d++) {
+                    const dateStr = getLocalDateStr(cursor);
+                    const isFuture = cursor > today;
+                    const count = isFuture ? 0 : (countMap[dateStr] || 0);
+
+                    if (!isFuture && count > 0) {
+                        totalExamsInPeriod += count;
+                        activeDaysInPeriod++;
+                    }
+
+                    // Ghi nhãn tháng khi gặp ngày đầu tháng (hoặc tuần đầu tiên)
+                    const m = cursor.getMonth();
+                    if (d === 0 && m !== lastMonth) {
+                        labelForWeek = `Thg ${m + 1}`;
+                        lastMonth = m;
+                    } else if (cursor.getDate() === 1 && m !== lastMonth) {
+                        labelForWeek = `Thg ${m + 1}`;
+                        lastMonth = m;
+                    }
+
+                    weekDays.push({ dateStr, count, isFuture, isToday: dateStr === todayStr });
+                    cursor.setDate(cursor.getDate() + 1);
+                }
+                monthLabels.push(labelForWeek);
+                weeks.push(weekDays);
+            }
+
+            if (summaryEl) {
+                summaryEl.textContent = `${totalExamsInPeriod} đề trong 12 tháng qua • ${activeDaysInPeriod} ngày chăm chỉ`;
+            }
+
+            const getLevelClass = (count, isFuture) => {
+                if (isFuture) return 'bg-transparent border border-dashed border-slate-300/60 dark:border-white/10';
+                if (count === 0) return 'bg-slate-200/90 dark:bg-white/10';
+                if (count === 1) return 'bg-[#BAE6FD] dark:bg-[#0C4A6E]';
+                if (count === 2) return 'bg-[#38BDF8] dark:bg-[#0284C7]';
+                if (count === 3) return 'bg-[#2563EB] dark:bg-[#38BDF8]';
+                return 'bg-[#1D4ED8] dark:bg-[#7DD3FC]';
+            };
+
+            const monthRowHtml = monthLabels.map(lbl =>
+                `<div class="w-[13px] text-[10px] leading-none text-paper-muted dark:text-charcoal-muted whitespace-nowrap">${lbl}</div>`
+            ).join('');
+
+            const gridColsHtml = weeks.map(week => `
+                <div class="flex flex-col gap-[3px]">
+                    ${week.map(day => {
+                        const labelText = day.isFuture
+                            ? `${formatDateVN(day.dateStr)} — Chưa tới`
+                            : `${formatDateVN(day.dateStr)} — ${day.count} đề đã giải`;
+                        const todayRing = day.isToday ? 'ring-1 ring-ochre ring-offset-1 ring-offset-paper-card dark:ring-offset-charcoal-card' : '';
+                        return `<button type="button"
+                            data-info="${escapeHtml(labelText)}"
+                            title="${escapeHtml(labelText)}"
+                            class="heatmap-cell w-[13px] h-[13px] rounded-[3px] transition-transform hover:scale-125 focus:outline-none ${getLevelClass(day.count, day.isFuture)} ${todayRing}"></button>`;
+                    }).join('')}
+                </div>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="flex items-start gap-2">
+                    <div class="flex flex-col gap-[3px] pt-[18px] text-[10px] text-paper-muted dark:text-charcoal-muted select-none pr-0.5">
+                        <span class="h-[13px] leading-[13px]">T2</span>
+                        <span class="h-[13px] leading-[13px] opacity-0">T3</span>
+                        <span class="h-[13px] leading-[13px]">T4</span>
+                        <span class="h-[13px] leading-[13px] opacity-0">T5</span>
+                        <span class="h-[13px] leading-[13px]">T6</span>
+                        <span class="h-[13px] leading-[13px] opacity-0">T7</span>
+                        <span class="h-[13px] leading-[13px]">CN</span>
+                    </div>
+                    <div>
+                        <div class="flex gap-[3px] h-[15px] mb-[3px] select-none">${monthRowHtml}</div>
+                        <div class="flex gap-[3px]">${gridColsHtml}</div>
+                    </div>
+                </div>
+            `;
+
+            container.querySelectorAll('.heatmap-cell').forEach(cell => {
+                const showInfo = () => {
+                    if (hoverEl) hoverEl.textContent = cell.dataset.info;
+                };
+                cell.addEventListener('mouseenter', showInfo);
+                cell.addEventListener('click', showInfo);
+            });
+        }
+
+        function renderCharts() {
+            const subjectCanvas = document.getElementById('subjectChart');
+            const subjectEmpty = document.getElementById('subjectChartEmpty');
+            const scoreCanvas = document.getElementById('scoreChart');
+            const scoreEmpty = document.getElementById('scoreChartEmpty');
+            if (!subjectCanvas || !scoreCanvas || typeof Chart === 'undefined') return;
+
             if (state.charts.subject) {
                 state.charts.subject.destroy();
                 state.charts.subject = null;
             }
-
-            if (!state.exams.length) {
-                subCanvas.classList.add('hidden');
-                subEmpty.classList.remove('hidden');
-            } else {
-                subCanvas.classList.remove('hidden');
-                subEmpty.classList.add('hidden');
-
-                const counts = {};
-                state.exams.forEach(e => { counts[e.subject] = (counts[e.subject] || 0) + 1; });
-                const labels = Object.keys(counts);
-                const data = labels.map(k => counts[k]);
-                const bgColors = labels.map(k => getSubjectMeta(k).color);
-
-                state.charts.subject = new Chart(subCanvas.getContext('2d'), {
-                    type: 'bar',
-                    data: {
-                        labels,
-                        datasets: [{
-                            label: 'Số đề',
-                            data,
-                            backgroundColor: bgColors,
-                            borderRadius: 6,
-                            maxBarThickness: 36
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: {
-                            x: {
-                                grid: { display: false },
-                                ticks: { color: textColor, font: { family: 'Be Vietnam Pro', size: 11 } }
-                            },
-                            y: {
-                                beginAtZero: true,
-                                grid: { color: gridColor },
-                                ticks: { stepSize: 1, precision: 0, color: textColor, font: { family: 'Be Vietnam Pro', size: 11 } }
-                            }
-                        }
-                    }
-                });
-            }
-
-            // 2. Biểu đồ xu hướng điểm số (10 đề gần nhất)
-            const scoreCanvas = document.getElementById('scoreChart');
-            const scoreEmpty = document.getElementById('scoreChartEmpty');
             if (state.charts.score) {
                 state.charts.score.destroy();
                 state.charts.score = null;
             }
 
             if (!state.exams.length) {
+                subjectCanvas.classList.add('hidden');
+                subjectEmpty.classList.remove('hidden');
                 scoreCanvas.classList.add('hidden');
                 scoreEmpty.classList.remove('hidden');
-            } else {
-                scoreCanvas.classList.remove('hidden');
-                scoreEmpty.classList.add('hidden');
+                return;
+            }
 
-                const recent = [...state.exams]
-                    .sort((a, b) => (a.date + a.createdAt).localeCompare(b.date + b.createdAt))
-                    .slice(-10);
+            subjectCanvas.classList.remove('hidden');
+            subjectEmpty.classList.add('hidden');
+            scoreCanvas.classList.remove('hidden');
+            scoreEmpty.classList.add('hidden');
 
-                state.charts.score = new Chart(scoreCanvas.getContext('2d'), {
-                    type: 'line',
-                    data: {
-                        labels: recent.map(e => formatDateVN(e.date).slice(0, 5)),
-                        datasets: [{
-                            label: 'Điểm số',
-                            data: recent.map(e => Number(e.score)),
-                            borderColor: '#C26D1F',
-                            backgroundColor: isDark ? 'rgba(194, 109, 31, 0.18)' : 'rgba(194, 109, 31, 0.1)',
-                            fill: true,
-                            tension: 0.3,
-                            pointRadius: 4,
-                            pointHoverRadius: 6,
-                            pointBackgroundColor: '#1B5E4B',
-                            pointBorderColor: isDark ? '#242320' : '#FFFFFF',
-                            pointBorderWidth: 2
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: { display: false },
-                            tooltip: {
-                                callbacks: {
-                                    title: (items) => recent[items[0].dataIndex]?.title || ''
-                                }
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#94A3B8' : '#475569';
+            const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.07)';
+            const lineColor = isDark ? '#38BDF8' : '#2563EB';
+            const fillColor = isDark ? 'rgba(56, 189, 248, 0.16)' : 'rgba(37, 99, 235, 0.12)';
+
+            // 1. Biểu đồ cột: Số lượng đề theo môn
+            const subjectCounts = {};
+            state.exams.forEach(e => {
+                subjectCounts[e.subject] = (subjectCounts[e.subject] || 0) + 1;
+            });
+            const sortedSubjects = Object.entries(subjectCounts).sort((a, b) => b[1] - a[1]);
+            const subLabels = sortedSubjects.map(([sub]) => sub);
+            const subValues = sortedSubjects.map(([, count]) => count);
+            const subColors = sortedSubjects.map(([sub]) => getSubjectMeta(sub).color);
+
+            state.charts.subject = new Chart(subjectCanvas.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: subLabels,
+                    datasets: [{
+                        label: 'Số đề',
+                        data: subValues,
+                        backgroundColor: subColors,
+                        borderRadius: 6,
+                        maxBarThickness: 36
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` ${ctx.parsed.y} đề`
                             }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: textColor, font: { size: 11 } }
                         },
-                        scales: {
-                            x: {
-                                grid: { display: false },
-                                ticks: { color: textColor, font: { family: 'Be Vietnam Pro', size: 11 } }
-                            },
-                            y: {
-                                min: 0,
-                                max: 10,
-                                grid: { color: gridColor },
-                                ticks: { stepSize: 2, color: textColor, font: { family: 'Be Vietnam Pro', size: 11 } }
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: gridColor },
+                            ticks: {
+                                color: textColor,
+                                stepSize: 1,
+                                precision: 0,
+                                font: { size: 11 }
                             }
                         }
                     }
-                });
-            }
+                }
+            });
+
+            // 2. Biểu đồ đường: Xu hướng điểm số (10 đề gần nhất)
+            const recentExams = [...state.exams]
+                .sort((a, b) => (a.date + a.createdAt).localeCompare(b.date + b.createdAt))
+                .slice(-10);
+
+            state.charts.score = new Chart(scoreCanvas.getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: recentExams.map(e => formatDateVN(e.date).slice(0, 5)),
+                    datasets: [{
+                        label: 'Điểm số',
+                        data: recentExams.map(e => Number(e.score)),
+                        borderColor: lineColor,
+                        backgroundColor: fillColor,
+                        pointBackgroundColor: '#C26D1F',
+                        pointBorderColor: isDark ? '#242320' : '#FFFFFF',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: items => {
+                                    const ex = recentExams[items[0].dataIndex];
+                                    return ex ? `${ex.title} (${formatDateVN(ex.date)})` : '';
+                                },
+                                label: ctx => ` Điểm: ${ctx.parsed.y} / 10`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: textColor, font: { size: 11 } }
+                        },
+                        y: {
+                            min: 0,
+                            max: 10,
+                            grid: { color: gridColor },
+                            ticks: { color: textColor, stepSize: 2, font: { size: 11 } }
+                        }
+                    }
+                }
+            });
         }
 
         function renderAll() {
             renderDashboard();
+            renderHeatmap();
             renderCharts();
             renderSubjectFilters();
             renderExamGrid();
@@ -1360,11 +2270,7 @@
                 const c = counts[item.id] || 0;
                 return `
                     <button type="button" data-subject="${item.id}"
-                        class="subject-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
-                            active
-                                ? 'bg-forest text-white border-forest'
-                                : 'bg-paper-card dark:bg-charcoal-card text-paper-muted dark:text-charcoal-muted border-paper-border dark:border-charcoal-border hover:text-paper-ink dark:hover:text-charcoal-ink'
-                        }">
+                        class="subject-pill btn-glass-pill ${active ? 'is-active' : ''} shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium">
                         <span>${item.name}</span>
                         <span class="text-[11px] opacity-75">${c}</span>
                     </button>
@@ -1420,18 +2326,18 @@
                 const scoreText = Number(exam.score).toFixed(2).replace(/\.00$/, '');
                 return `
                     <article onclick="openPreviewModal('${exam.id}')"
-                        class="cursor-pointer group rounded-xl bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border shadow-paper hover:shadow-paper-hover hover:border-forest/50 transition-all p-5 flex flex-col justify-between">
+                        class="cursor-pointer group rounded-2xl glass-panel study-card-hover p-5 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
                                 <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold ${sub.pill}">
                                     ${sub.name}
                                 </span>
-                                <span class="font-serif text-base font-bold text-forest dark:text-emerald-400">
+                                <span class="font-serif text-base font-bold text-blue-600 dark:text-sky-400">
                                     ${scoreText} đ
                                 </span>
                             </div>
 
-                            <h3 class="font-serif text-base font-bold text-paper-ink dark:text-charcoal-ink line-clamp-2 leading-snug group-hover:text-forest dark:group-hover:text-emerald-400 transition-colors">
+                            <h3 class="font-serif text-base font-bold text-paper-ink dark:text-charcoal-ink line-clamp-2 leading-snug group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors">
                                 ${escapeHtml(exam.title)}
                             </h3>
 
@@ -1439,29 +2345,29 @@
                                 <span>${formatDateVN(exam.date)}</span>
                                 ${exam.duration ? `<span>• ${exam.duration} phút</span>` : ''}
                                 <span>• ${formatFileSize(exam.fileSize)}</span>
-                                ${exam.driveFileId ? `<span class="inline-flex items-center gap-1 text-forest dark:text-emerald-400 font-medium">• <i data-lucide="hard-drive" class="w-3 h-3"></i> Drive</span>` : ''}
+                                ${exam.driveFileId ? `<span class="inline-flex items-center gap-1 text-blue-600 dark:text-sky-400 font-medium">• <i data-lucide="hard-drive" class="w-3 h-3"></i> Drive</span>` : ''}
                             </div>
 
                             ${exam.notes ? `
-                                <p class="text-xs text-paper-muted dark:text-charcoal-muted bg-paper-bg dark:bg-charcoal-bg rounded-lg p-2.5 line-clamp-2 mb-4 border border-paper-border/60 dark:border-charcoal-border">
+                                <p class="text-xs text-paper-muted dark:text-charcoal-muted bg-white/50 dark:bg-white/5 rounded-lg p-2.5 line-clamp-2 mb-4 border border-white/60 dark:border-white/10">
                                     ${escapeHtml(exam.notes)}
                                 </p>
                             ` : '<div class="mb-4"></div>'}
                         </div>
 
-                        <div class="flex items-center justify-between pt-3 border-t border-paper-border/70 dark:border-charcoal-border" onclick="event.stopPropagation()">
+                        <div class="flex items-center justify-between pt-3 border-t border-slate-200/70 dark:border-white/10" onclick="event.stopPropagation()">
                             <button type="button" onclick="openPreviewModal('${exam.id}')"
-                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-forest dark:text-emerald-400 hover:underline">
+                                class="btn-glass-mini inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-sky-400">
                                 <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
                                 <span>Đọc file PDF</span>
                             </button>
-                            <div class="flex items-center gap-1">
+                            <div class="flex items-center gap-1.5">
                                 <button type="button" onclick="openEditModal('${exam.id}')" title="Chỉnh sửa"
-                                    class="p-1.5 rounded-md text-paper-muted hover:text-paper-ink dark:hover:text-charcoal-ink hover:bg-paper-bg dark:hover:bg-charcoal-bg">
+                                    class="btn-glass-mini !p-1.5 !rounded-lg text-paper-muted hover:text-paper-ink dark:hover:text-charcoal-ink">
                                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                                 </button>
                                 <button type="button" onclick="askDeleteExam('${exam.id}')" title="Xóa đề"
-                                    class="p-1.5 rounded-md text-paper-muted hover:text-red-600 hover:bg-paper-bg dark:hover:bg-charcoal-bg">
+                                    class="btn-glass-mini !p-1.5 !rounded-lg text-paper-muted hover:text-red-600 dark:hover:text-red-400">
                                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                                 </button>
                             </div>
@@ -1609,38 +2515,6 @@
             showModal('confirmModal');
         };
 
-        async function seedSampleExams() {
-            const makeDate = (daysAgo) => {
-                const d = new Date();
-                d.setDate(d.getDate() - daysAgo);
-                return getLocalDateStr(d);
-            };
-            const samples = [
-                { title: 'Đề thi thử Toán 2026 - Sở GD Hà Nội (Lần 1)', subject: 'Toán', score: 8.6, date: makeDate(4), duration: 90, notes: 'Nhầm dấu câu 38 tích phân, cần ôn kỹ lại phần hình Oxyz.' },
-                { title: 'Đề minh họa Tiếng Anh 2026 - Đề số 02', subject: 'Tiếng Anh', score: 9.0, date: makeDate(3), duration: 50, notes: 'Làm tốt phần đọc hiểu, sai 2 câu cụm động từ.' },
-                { title: 'Đề thi thử Vật lí - Chuyên KHTN', subject: 'Vật lí', score: 8.25, date: makeDate(2), duration: 50, notes: 'Cần luyện thêm bài tập mạch RLC có tần số thay đổi.' },
-                { title: 'Đề thi thử Hóa học - Sở GD Nghệ An', subject: 'Hóa học', score: 8.75, date: makeDate(1), duration: 50, notes: 'Ổn phần lý thuyết đếm, sai câu bài toán este hỗn hợp.' },
-                { title: 'Đề tổng ôn Ngữ văn - Nghị luận xã hội', subject: 'Ngữ văn', score: 8.5, date: makeDate(0), duration: 120, notes: 'Cần phân bổ thời gian viết phần đọc hiểu gọn hơn để dư giờ cho bài nghị luận.' }
-            ];
-
-            for (let i = 0; i < samples.length; i++) {
-                const s = samples[i];
-                const blob = createMinimalPdfBlob(s.title, `Mon: ${s.subject} | Diem: ${s.score} | Ngay: ${s.date}`);
-                const obj = {
-                    id: `sample_${Date.now()}_${i}`,
-                    ...s,
-                    fileName: `de-mau-${i + 1}.pdf`,
-                    fileSize: blob.size,
-                    pdfBlob: blob,
-                    createdAt: new Date(Date.now() - (5 - i) * 3600000).toISOString()
-                };
-                await dbAPI.put(obj);
-                state.exams.push(obj);
-            }
-            renderAll();
-            showToast('Đã nạp 5 đề mẫu kèm file PDF.');
-        }
-
         /**
          * 8. KHỞI TẠO ỨNG DỤNG
          */
@@ -1653,9 +2527,13 @@
             document.getElementById('examSubjectInput').innerHTML =
                 SUBJECTS.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
 
-            // Daily quote + auto-reset mỗi giây
+            // Daily quote + đếm ngược ngày thi THPT cập nhật mỗi giây
             updateDailyQuoteUI();
-            setInterval(updateDailyQuoteUI, 1000);
+            updateCountdownUI();
+            setInterval(() => {
+                updateDailyQuoteUI();
+                updateCountdownUI();
+            }, 1000);
 
             // Load IndexedDB
             try {
@@ -1817,6 +2695,7 @@
                     } else {
                         state.exams.push(obj);
                         showToast(uploadedToDrive ? 'Đã lưu đề mới lên Google Drive!' : 'Đã lưu đề mới vào sổ tay.');
+                        launchPaperConfetti();
                     }
                     hideModal('examModal');
                     renderAll();
@@ -1870,6 +2749,28 @@
                 }
             });
 
+            // Exam Target Date Modal (Đếm ngược ngày thi THPT)
+            document.getElementById('editExamDateBtn').addEventListener('click', () => {
+                document.getElementById('examTargetNameInput').value = state.examTargetName;
+                document.getElementById('examTargetDateInput').value = state.examTargetDate;
+                showModal('examDateModal');
+            });
+            document.getElementById('cancelExamDateBtn').addEventListener('click', () => hideModal('examDateModal'));
+            document.getElementById('examDateForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nameVal = document.getElementById('examTargetNameInput').value.trim();
+                const dateVal = document.getElementById('examTargetDateInput').value;
+                if (nameVal && dateVal) {
+                    state.examTargetName = nameVal;
+                    state.examTargetDate = dateVal;
+                    localStorage.setItem('khode_exam_target_name', nameVal);
+                    localStorage.setItem('khode_exam_target_date', dateVal);
+                    hideModal('examDateModal');
+                    updateCountdownUI();
+                    showToast(`Đã cập nhật ngày thi: ${formatDateVN(dateVal)}.`);
+                }
+            });
+
             // Confirm Modal
             document.getElementById('cancelConfirmBtn').addEventListener('click', () => hideModal('confirmModal'));
             document.getElementById('okConfirmBtn').addEventListener('click', async () => {
@@ -1899,9 +2800,7 @@
                 lucide.createIcons();
             });
 
-            // Seed, Export, Clear All
-            document.getElementById('seedSampleBtn').addEventListener('click', seedSampleExams);
-            document.getElementById('footerSeedBtn').addEventListener('click', seedSampleExams);
+            // Export & Clear All
             document.getElementById('exportJsonBtn').addEventListener('click', () => {
                 const payload = {
                     exportedAt: new Date().toISOString(),
