@@ -461,10 +461,50 @@
             transform: translateY(0px) scale(0.96);
         }
 
+        /* ================= BỘ HUY HIỆU PHONG CÁCH TIKTOK ================= */
+        @keyframes badgeShimmer {
+            0% { transform: translateX(-140%) skewX(-20deg); }
+            100% { transform: translateX(220%) skewX(-20deg); }
+        }
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-3px) scale(1.03); }
+        }
+        .tiktok-badge-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .tiktok-badge-card:hover {
+            transform: translateY(-4px) scale(1.02);
+        }
+        .tiktok-badge-card.is-unlocked::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+            transform: translateX(-140%) skewX(-20deg);
+            pointer-events: none;
+        }
+        .tiktok-badge-card.is-unlocked:hover::after {
+            animation: badgeShimmer 0.85s ease forwards;
+        }
+        .tiktok-badge-medal {
+            animation: badgeFloat 4s ease-in-out infinite;
+        }
+        .tiktok-badge-card.is-locked .tiktok-badge-medal {
+            animation: none;
+            filter: grayscale(1);
+            opacity: 0.45;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .animate-float-slow, .animate-float-reverse, .animate-note-sway, .animate-plant-sway,
             .animate-pen-glide, .animate-sparkle, .animate-clock-spin, .animate-steam-1,
-            .animate-steam-2, .animate-ink-flow, .animate-lamp-glow, .animate-cloud-drift, .animate-mote, .animate-orb {
+            .animate-steam-2, .animate-ink-flow, .animate-lamp-glow, .animate-cloud-drift, .animate-mote, .animate-orb, .tiktok-badge-medal {
                 animation: none;
             }
             .btn-glass::after, .btn-glass-primary::after, .btn-glass-danger::after, .btn-glass-pill::after {
@@ -605,6 +645,12 @@
 
             <!-- Actions -->
             <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <button id="syncDriveBtn" type="button" title="Đồng bộ 2 chiều với Google Drive"
+                    class="btn-glass hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-blue-600 dark:text-sky-400">
+                    <i id="syncDriveIcon" data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    <span id="syncDriveLabel" class="hidden md:inline">Đồng bộ</span>
+                </button>
+
                 <button id="openDriveModalBtn" type="button"
                     class="btn-glass inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium">
                     <span id="driveStatusDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
@@ -782,11 +828,13 @@
             <!-- Thẻ 2: Chuỗi ngày (Streak) & Đề tuần này -->
             <div class="rounded-2xl glass-panel study-card-hover p-5 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-medium text-paper-muted dark:text-charcoal-muted">Chuỗi ngày luyện đề</span>
-                        <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                            <i data-lucide="flame" class="w-4 h-4"></i>
-                        </span>
+                        <button id="openStreakCardBtn" type="button" title="Tạo & tải ảnh chuỗi kích thước 9:16"
+                            class="btn-glass-mini inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400">
+                            <i data-lucide="image-down" class="w-3.5 h-3.5"></i>
+                            <span>Ảnh 9:16</span>
+                        </button>
                     </div>
                     <div class="flex items-baseline gap-1.5 mt-2.5">
                         <span id="statStreak" class="font-serif text-3xl font-bold text-paper-ink dark:text-charcoal-ink">0</span>
@@ -835,6 +883,91 @@
                 <p id="rankSubtitle" class="mt-4 pt-3 border-t border-slate-200/70 dark:border-white/10 text-xs text-paper-muted dark:text-charcoal-muted">
                     Giải thêm 3 đề để lên cấp tiếp theo.
                 </p>
+            </div>
+        </section>
+
+        <!-- 2.2. MỤC TIÊU ĐẠI HỌC & BỘ HUY HIỆU KIỂU TIKTOK -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Cột trái: Mục tiêu Đại học theo khối -->
+            <div class="lg:col-span-5 rounded-2xl glass-panel study-card-hover p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-blue-500/10 dark:bg-sky-400/10 blur-2xl pointer-events-none"></div>
+
+                <div>
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400">
+                                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                                <span>Mục tiêu Đại học</span>
+                            </div>
+                            <h3 id="uniSchoolDisplay" class="font-serif text-lg sm:text-xl font-bold text-paper-ink dark:text-charcoal-ink mt-1 truncate">
+                                ĐH Bách Khoa — CNTT
+                            </h3>
+                        </div>
+                        <button id="editUniGoalBtn" type="button"
+                            class="btn-glass-mini shrink-0 inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-sky-400">
+                            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                            <span>Cài đặt</span>
+                        </button>
+                    </div>
+
+                    <!-- Tổng điểm ước tính & Điểm chuẩn -->
+                    <div class="mt-4 p-4 rounded-xl bg-white/55 dark:bg-white/5 border border-white/75 dark:border-white/10">
+                        <div class="flex items-end justify-between gap-2">
+                            <div>
+                                <div class="text-[11px] font-medium text-paper-muted dark:text-charcoal-muted">
+                                    Tổng điểm dự kiến (<span id="uniBlockBadge" class="font-semibold text-blue-600 dark:text-sky-400">Khối A00</span>)
+                                </div>
+                                <div class="flex items-baseline gap-1.5 mt-1">
+                                    <span id="uniEstimatedTotal" class="font-serif text-3xl sm:text-4xl font-bold text-paper-ink dark:text-charcoal-ink tabular-nums">--</span>
+                                    <span id="uniTargetScoreText" class="text-xs font-medium text-paper-muted dark:text-charcoal-muted">/ 26.5 điểm</span>
+                                </div>
+                            </div>
+                            <span id="uniGapBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/20">
+                                Chưa đủ 3 môn
+                            </span>
+                        </div>
+
+                        <!-- Thanh tiến độ hướng tới điểm chuẩn -->
+                        <div class="mt-3">
+                            <div class="w-full h-2 bg-slate-200/80 dark:bg-white/10 rounded-full overflow-hidden">
+                                <div id="uniProgressBar" class="h-full bg-gradient-to-r from-blue-600 via-sky-400 to-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chi tiết 3 môn trong khối -->
+                    <div id="uniSubjectsGrid" class="grid grid-cols-3 gap-2.5 mt-3.5">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <p id="uniStatusHint" class="mt-4 pt-3 border-t border-slate-200/70 dark:border-white/10 text-xs text-paper-muted dark:text-charcoal-muted">
+                    Điểm từng môn được tính từ điểm trung bình các đề bạn đã giải.
+                </p>
+            </div>
+
+            <!-- Cột phải: Bộ Huy Hiệu kiểu TikTok -->
+            <div class="lg:col-span-7 rounded-2xl glass-panel p-5 sm:p-6 flex flex-col justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-sm font-semibold text-paper-ink dark:text-charcoal-ink flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-gradient-to-tr from-pink-500 via-rose-500 to-amber-400 text-white flex items-center justify-center shadow-sm">
+                                <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <span>Bộ sưu tập huy hiệu</span>
+                        </h3>
+                        <p class="text-xs text-paper-muted dark:text-charcoal-muted mt-0.5">
+                            Giữ chuỗi và chinh phục mốc điểm để mở khóa huy hiệu phát sáng.
+                        </p>
+                    </div>
+                    <span id="badgeCountTag" class="px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-blue-600/15 to-pink-500/15 dark:from-sky-400/20 dark:to-pink-500/20 text-paper-ink dark:text-charcoal-ink border border-white/70 dark:border-white/15">
+                        0 / 8 đã mở
+                    </span>
+                </div>
+
+                <div id="badgesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <!-- Rendered by JS -->
+                </div>
             </div>
         </section>
 
@@ -1188,7 +1321,11 @@
             <!-- Body 2 cột -->
             <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
                 <!-- Trái: Trình xem PDF -->
-                <div class="flex-1 bg-paper-bg dark:bg-charcoal-bg min-h-[45vh] lg:min-h-0">
+                <div class="relative flex-1 bg-paper-bg dark:bg-charcoal-bg min-h-[45vh] lg:min-h-0">
+                    <div id="pdfLoadingOverlay" class="hidden absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-paper-bg/90 dark:bg-charcoal-bg/90 backdrop-blur-sm">
+                        <i data-lucide="loader-2" class="w-7 h-7 animate-spin text-blue-600 dark:text-sky-400"></i>
+                        <p class="text-xs font-medium text-paper-muted dark:text-charcoal-muted">Đang tải file PDF từ Google Drive...</p>
+                    </div>
                     <iframe id="pdfViewerFrame" class="w-full h-full border-0" title="Trình xem PDF"></iframe>
                 </div>
 
@@ -1234,58 +1371,6 @@
     </div>
 
     <!-- ================= MODAL: CHỈNH SỬA MỤC TIÊU ================= -->
-    <div id="goalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
-        <div class="bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border rounded-xl w-full max-w-sm p-6 shadow-xl">
-            <h3 class="font-serif text-lg font-bold text-paper-ink dark:text-charcoal-ink">Đặt mục tiêu luyện đề</h3>
-            <p class="text-xs text-paper-muted dark:text-charcoal-muted mt-1 mb-4">Nhập tổng số đề THPT bạn muốn hoàn thành.</p>
-            <form id="goalForm" class="space-y-4">
-                <input id="goalInput" type="number" min="1" max="1000" required
-                    class="w-full px-3.5 py-2 rounded-lg bg-paper-card dark:bg-charcoal-bg border border-paper-border dark:border-charcoal-border text-sm focus:outline-none focus:border-forest">
-                <div class="flex justify-end gap-2">
-                    <button id="cancelGoalBtn" type="button" class="btn-glass px-4 py-2 rounded-xl text-sm font-medium">Hủy</button>
-                    <button type="submit" class="btn-glass-primary px-4 py-2 rounded-xl text-sm font-medium">Lưu mục tiêu</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ================= MODAL: CHỈNH SỬA NGÀY THI THPT ================= -->
-    <div id="examDateModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
-        <div class="bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border rounded-xl w-full max-w-sm p-6 shadow-xl">
-            <h3 class="font-serif text-lg font-bold text-paper-ink dark:text-charcoal-ink">Cài đặt ngày thi THPT</h3>
-            <p class="text-xs text-paper-muted dark:text-charcoal-muted mt-1 mb-4">Chọn ngày thi mục tiêu để hệ thống tự động đếm ngược.</p>
-            <form id="examDateForm" class="space-y-4">
-                <div>
-                    <label for="examTargetNameInput" class="block text-xs font-semibold text-paper-ink dark:text-charcoal-ink mb-1.5">Tên kỳ thi</label>
-                    <input id="examTargetNameInput" type="text" required placeholder="VD: Kỳ thi THPT 2027"
-                        class="w-full px-3.5 py-2 rounded-lg bg-paper-card dark:bg-charcoal-bg border border-paper-border dark:border-charcoal-border text-sm focus:outline-none focus:border-forest">
-                </div>
-                <div>
-                    <label for="examTargetDateInput" class="block text-xs font-semibold text-paper-ink dark:text-charcoal-ink mb-1.5">Ngày thi</label>
-                    <input id="examTargetDateInput" type="date" required
-                        class="w-full px-3.5 py-2 rounded-lg bg-paper-card dark:bg-charcoal-bg border border-paper-border dark:border-charcoal-border text-sm focus:outline-none focus:border-forest">
-                </div>
-                <div class="flex justify-end gap-2 pt-1">
-                    <button id="cancelExamDateBtn" type="button" class="btn-glass px-4 py-2 rounded-xl text-sm font-medium">Hủy</button>
-                    <button type="submit" class="btn-glass-primary px-4 py-2 rounded-xl text-sm font-medium">Lưu ngày thi</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ================= MODAL: XÁC NHẬN XÓA ================= -->
-    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
-        <div class="bg-paper-card dark:bg-charcoal-card border border-paper-border dark:border-charcoal-border rounded-xl w-full max-w-sm p-6 shadow-xl">
-            <h3 id="confirmModalTitle" class="font-serif text-lg font-bold text-paper-ink dark:text-charcoal-ink">Xác nhận xóa</h3>
-            <p id="confirmModalDesc" class="text-sm text-paper-muted dark:text-charcoal-muted mt-1.5"></p>
-            <div class="flex justify-end gap-2 mt-6">
-                <button id="cancelConfirmBtn" type="button" class="btn-glass px-4 py-2 rounded-xl text-sm font-medium">Hủy</button>
-                <button id="okConfirmBtn" type="button" class="btn-glass-danger px-4 py-2 rounded-xl disabled:opacity-60 text-sm font-medium">Xóa</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================= MODAL: CHỈNH SỬA MỤC TIÊU ================= -->
     <div id="goalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-sm">
         <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-white/80 dark:border-white/15 rounded-2xl w-full max-w-sm p-6 shadow-2xl">
             <h3 class="font-serif text-lg font-bold text-paper-ink dark:text-charcoal-ink">Đặt mục tiêu luyện đề</h3>
@@ -1298,6 +1383,137 @@
                     <button type="submit" class="btn-glass-primary px-4 py-2 rounded-xl text-sm font-medium">Lưu mục tiêu</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: CÀI ĐẶT MỤC TIÊU ĐẠI HỌC ================= -->
+    <div id="uniModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-sm">
+        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-white/80 dark:border-white/15 rounded-2xl w-full max-w-md p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-1">
+                <h3 class="font-serif text-lg font-bold text-paper-ink dark:text-charcoal-ink">Mục tiêu Đại học của bạn</h3>
+                <button id="closeUniModalBtn" type="button" class="p-1.5 rounded-lg text-paper-muted hover:text-paper-ink dark:hover:text-charcoal-ink">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-xs text-paper-muted dark:text-charcoal-muted mb-4">Hệ thống sẽ tự cộng điểm trung bình 3 môn trong khối để so với điểm chuẩn.</p>
+            <form id="uniForm" class="space-y-4">
+                <div>
+                    <label for="uniSchoolInput" class="block text-xs font-semibold text-paper-ink dark:text-charcoal-ink mb-1.5">Trường / Ngành mơ ước</label>
+                    <input id="uniSchoolInput" type="text" required placeholder="VD: ĐH Bách Khoa — CNTT"
+                        class="w-full px-3.5 py-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-white/15 text-sm focus:outline-none focus:border-blue-500">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="uniBlockSelect" class="block text-xs font-semibold text-paper-ink dark:text-charcoal-ink mb-1.5">Khối xét tuyển</label>
+                        <select id="uniBlockSelect" required
+                            class="w-full px-3.5 py-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-white/15 text-sm focus:outline-none focus:border-blue-500">
+                        </select>
+                    </div>
+                    <div>
+                        <label for="uniTargetScoreInput" class="block text-xs font-semibold text-paper-ink dark:text-charcoal-ink mb-1.5">Điểm chuẩn mục tiêu (0 - 30)</label>
+                        <input id="uniTargetScoreInput" type="number" step="0.1" min="1" max="30" required placeholder="VD: 26.5"
+                            class="w-full px-3.5 py-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-white/15 text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button id="cancelUniModalBtn" type="button" class="btn-glass px-4 py-2 rounded-xl text-sm font-medium">Hủy</button>
+                    <button type="submit" class="btn-glass-primary px-4 py-2 rounded-xl text-sm font-medium">Lưu mục tiêu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: XEM CHI TIẾT HUY HIỆU (KIỂU TIKTOK) ================= -->
+    <div id="badgeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-md">
+        <div class="relative bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-white/80 dark:border-white/15 rounded-3xl w-full max-w-xs p-6 text-center shadow-2xl overflow-hidden">
+            <button id="closeBadgeModalBtn" type="button" class="absolute top-3.5 right-3.5 p-1.5 rounded-full text-paper-muted hover:text-paper-ink dark:hover:text-charcoal-ink">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div id="badgeModalMedalWrap" class="w-24 h-24 mx-auto rounded-3xl flex items-center justify-center shadow-xl mb-4 tiktok-badge-medal">
+                <!-- Icon rendered by JS -->
+            </div>
+            <span id="badgeModalStatus" class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold mb-2"></span>
+            <h3 id="badgeModalTitle" class="font-serif text-xl font-bold text-paper-ink dark:text-charcoal-ink"></h3>
+            <p id="badgeModalDesc" class="text-xs text-paper-muted dark:text-charcoal-muted mt-1.5 leading-relaxed"></p>
+            <div class="mt-4 pt-4 border-t border-slate-200/70 dark:border-white/10">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-paper-muted dark:text-charcoal-muted">Tiến độ mở khóa</span>
+                    <span id="badgeModalProgressText" class="font-bold text-paper-ink dark:text-charcoal-ink"></span>
+                </div>
+                <div class="w-full h-2 bg-slate-200/80 dark:bg-white/10 rounded-full overflow-hidden">
+                    <div id="badgeModalProgressBar" class="h-full rounded-full transition-all duration-500"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: TẠO & LƯU ẢNH CHUỖI 9:16 (STORY / TIKTOK) ================= -->
+    <div id="streakShareModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-md">
+        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-white/80 dark:border-white/15 rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-200/70 dark:border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-pink-500 text-white flex items-center justify-center shadow-md">
+                        <i data-lucide="flame" class="w-4 h-4"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-paper-ink dark:text-charcoal-ink leading-tight">Lưu ảnh chuỗi 9:16</h3>
+                        <p class="text-xs text-paper-muted dark:text-charcoal-muted">Chuẩn Full HD dọc (1080 × 1920) cho TikTok &amp; Story</p>
+                    </div>
+                </div>
+                <button id="closeStreakModalBtn" type="button" class="p-1.5 rounded-lg text-paper-muted hover:text-paper-ink dark:hover:text-charcoal-ink">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                <!-- Khung xem trước tỷ lệ 9:16 -->
+                <div class="md:col-span-6 flex justify-center">
+                    <div class="relative w-full max-w-[260px] aspect-[9/16] rounded-2xl overflow-hidden shadow-2xl ring-1 ring-slate-900/10 dark:ring-white/15 bg-slate-950">
+                        <canvas id="streakCanvas" width="1080" height="1920" class="w-full h-full object-contain block"></canvas>
+                    </div>
+                </div>
+
+                <!-- Tùy chỉnh & nút tải ảnh -->
+                <div class="md:col-span-6 space-y-4">
+                    <div>
+                        <label for="streakNameInput" class="block text-xs font-semibold text-paper-ink dark:text-charcoal-ink mb-1.5">
+                            Tên của bạn (hiển thị trên ảnh)
+                        </label>
+                        <input id="streakNameInput" type="text" maxlength="32" placeholder="VD: Khang • 2k9 quyết tâm đỗ NV1"
+                            class="w-full px-3.5 py-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-white/15 text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+
+                    <div>
+                        <span class="block text-xs font-semibold text-paper-ink dark:text-charcoal-ink mb-2">Chọn phong cách nền Story</span>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" data-streak-theme="tiktok"
+                                class="streak-theme-btn px-2.5 py-2.5 rounded-xl border text-xs font-semibold transition-all text-center bg-gradient-to-br from-slate-900 via-rose-950 to-amber-900 text-white border-rose-400/60 shadow-sm">
+                                Lửa TikTok
+                            </button>
+                            <button type="button" data-streak-theme="cobalt"
+                                class="streak-theme-btn px-2.5 py-2.5 rounded-xl border text-xs font-semibold transition-all text-center bg-gradient-to-br from-slate-950 via-blue-950 to-sky-900 text-white border-white/20">
+                                Đêm Xanh
+                            </button>
+                            <button type="button" data-streak-theme="sunrise"
+                                class="streak-theme-btn px-2.5 py-2.5 rounded-xl border text-xs font-semibold transition-all text-center bg-gradient-to-br from-indigo-950 via-purple-900 to-amber-800 text-white border-white/20">
+                                Bình Minh
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-blue-500/8 dark:bg-sky-400/10 border border-blue-500/15 dark:border-sky-400/20 text-xs text-paper-muted dark:text-charcoal-muted leading-relaxed">
+                        Ảnh tự động tổng hợp <strong>chuỗi ngày liên tiếp</strong>, tổng đề, điểm trung bình, ngày thi THPT và mục tiêu đại học của bạn.
+                    </div>
+
+                    <div class="pt-1 flex flex-col gap-2">
+                        <button id="downloadStreakImgBtn" type="button"
+                            class="btn-glass-primary w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Tải ảnh PNG (9:16)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1347,7 +1563,7 @@
                     </div>
                     <div>
                         <h3 class="font-serif text-lg font-bold text-paper-ink dark:text-charcoal-ink leading-tight">Kết nối Google Drive</h3>
-                        <p class="text-[11px] text-paper-muted dark:text-charcoal-muted">Lưu đề PDF lên Drive &amp; tự động xóa khi xóa trên web</p>
+                        <p class="text-[11px] text-paper-muted dark:text-charcoal-muted">Đồng bộ 2 chiều đề PDF, điểm số &amp; ghi chú giữa các thiết bị</p>
                     </div>
                 </div>
                 <button id="closeDriveModalBtn" type="button" class="p-1.5 rounded-lg text-paper-muted hover:text-paper-ink dark:hover:text-charcoal-ink">
@@ -1435,7 +1651,7 @@
                     </div>
 
                     <p class="text-[11px] text-forest dark:text-emerald-400 bg-forest-soft dark:bg-forest-darkSoft rounded-md px-3 py-2">
-                        <strong>Lưu ý:</strong> Bạn chỉ cần kết nối <strong>1 lần duy nhất</strong>. Trình duyệt sẽ tự động ghi nhớ cho các lần mở sau, mọi đề mới thêm sẽ tự lưu lên Drive và xóa trên web sẽ tự xóa trên Drive.
+                        <strong>Lưu ý đồng bộ 2 chiều:</strong> Nếu trước đây bạn đã từng triển khai bản mã cũ, hãy dán đè đoạn mã mới ở trên vào Apps Script, rồi bấm <strong>Triển khai → Quản lý các bản triển khai → biểu tượng bút chì → chọn Phiên bản mới → Triển khai</strong> để bật đồng bộ 2 chiều.
                     </p>
                 </details>
 
@@ -1487,6 +1703,18 @@
             { level: 4, name: 'Tăng Tốc Về Đích', min: 25 },
             { level: 5, name: 'Bản Lĩnh Phòng Thi', min: 50 }
         ];
+
+        const EXAM_BLOCKS = {
+            A00: { name: 'Khối A00 (Toán - Lí - Hóa)', subjects: ['Toán', 'Vật lí', 'Hóa học'] },
+            A01: { name: 'Khối A01 (Toán - Lí - Anh)', subjects: ['Toán', 'Vật lí', 'Tiếng Anh'] },
+            B00: { name: 'Khối B00 (Toán - Hóa - Sinh)', subjects: ['Toán', 'Hóa học', 'Sinh học'] },
+            C00: { name: 'Khối C00 (Văn - Sử - Địa)', subjects: ['Ngữ văn', 'Lịch sử', 'Địa lí'] },
+            C01: { name: 'Khối C01 (Toán - Văn - Lí)', subjects: ['Toán', 'Ngữ văn', 'Vật lí'] },
+            D01: { name: 'Khối D01 (Toán - Văn - Anh)', subjects: ['Toán', 'Ngữ văn', 'Tiếng Anh'] },
+            D07: { name: 'Khối D07 (Toán - Hóa - Anh)', subjects: ['Toán', 'Hóa học', 'Tiếng Anh'] },
+            D14: { name: 'Khối D14 (Văn - Sử - Anh)', subjects: ['Ngữ văn', 'Lịch sử', 'Tiếng Anh'] },
+            A00_TIN: { name: 'Tổ hợp Toán - Lí - Tin', subjects: ['Toán', 'Vật lí', 'Tin học'] }
+        };
 
         // 36 câu động lực thực tế, chân thành, tự động đổi mỗi ngày sau 00:00
         const DAILY_QUOTES = [
@@ -1602,6 +1830,9 @@
             searchQuery: '',
             sortBy: 'newest',
             goal: Number(localStorage.getItem('khode_goal')) || 50,
+            uniSchool: localStorage.getItem('khode_uni_school') || 'ĐH Bách Khoa — CNTT',
+            uniBlock: localStorage.getItem('khode_uni_block') || 'A00',
+            uniTargetScore: Number(localStorage.getItem('khode_uni_target')) || 26.5,
             examTargetDate: localStorage.getItem('khode_exam_target_date') || getDefaultExamDate(),
             examTargetName: localStorage.getItem('khode_exam_target_name') || `Kỳ thi THPT ${getDefaultExamDate().slice(0, 4)}`,
             driveFolderUrl: localStorage.getItem('khode_drive_folder_url') || '',
@@ -1612,16 +1843,24 @@
             previewExamId: null,
             previewBlobUrl: null,
             confirmAction: null,
-            charts: { subject: null, score: null }
+            charts: { subject: null, score: null },
+            currentBadges: [],
+            userName: localStorage.getItem('khode_user_name') || '',
+            streakTheme: localStorage.getItem('khode_streak_theme') || 'tiktok',
+            isSyncingDrive: false
         };
 
         /**
-         * 3.5. KẾT NỐI GOOGLE DRIVE (TẢI LÊN & XÓA ĐỒNG BỘ QUA APPS SCRIPT)
+         * 3.5. KẾT NỐI GOOGLE DRIVE (ĐỒNG BỘ 2 CHIỀU QUA APPS SCRIPT)
          */
+        const DRIVE_META_FILENAME = 'khode_sync_data.json';
+
         const APPS_SCRIPT_TEMPLATE = `function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
-    if (data.action === 'upload') {
+    var action = data.action;
+
+    if (action === 'upload') {
       var folder = DriveApp.getFolderById(data.folderId);
       var bytes = Utilities.base64Decode(data.base64Data);
       var blob = Utilities.newBlob(bytes, data.mimeType || 'application/pdf', data.fileName || 'de-thi.pdf');
@@ -1632,7 +1871,8 @@
         url: file.getUrl()
       })).setMimeType(ContentService.MimeType.JSON);
     }
-    if (data.action === 'delete') {
+
+    if (action === 'delete') {
       var target = DriveApp.getFileById(data.fileId);
       target.setTrashed(true);
       return ContentService.createTextOutput(JSON.stringify({
@@ -1640,6 +1880,65 @@
         deleted: true
       })).setMimeType(ContentService.MimeType.JSON);
     }
+
+    if (action === 'saveMeta') {
+      var metaFolder = DriveApp.getFolderById(data.folderId);
+      var metaName = data.metaFileName || 'khode_sync_data.json';
+      var existing = metaFolder.getFilesByName(metaName);
+      var metaFile;
+      if (existing.hasNext()) {
+        metaFile = existing.next();
+        metaFile.setContent(data.content || '{}');
+      } else {
+        metaFile = metaFolder.createFile(metaName, data.content || '{}', MimeType.PLAIN_TEXT);
+      }
+      return ContentService.createTextOutput(JSON.stringify({
+        ok: true,
+        metaFileId: metaFile.getId()
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (action === 'syncList') {
+      var syncFolder = DriveApp.getFolderById(data.folderId);
+      var syncMetaName = data.metaFileName || 'khode_sync_data.json';
+      var metaObj = null;
+      var pdfFiles = [];
+      var it = syncFolder.getFiles();
+      while (it.hasNext()) {
+        var f = it.next();
+        if (f.isTrashed()) continue;
+        var name = f.getName();
+        if (name === syncMetaName) {
+          try { metaObj = JSON.parse(f.getBlob().getDataAsString('UTF-8')); } catch (_) {}
+        } else if (f.getMimeType() === 'application/pdf' || name.toLowerCase().endsWith('.pdf')) {
+          pdfFiles.push({
+            fileId: f.getId(),
+            name: name,
+            size: f.getSize(),
+            url: f.getUrl(),
+            createdAt: f.getDateCreated().toISOString()
+          });
+        }
+      }
+      return ContentService.createTextOutput(JSON.stringify({
+        ok: true,
+        meta: metaObj,
+        files: pdfFiles
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (action === 'download') {
+      var dlFile = DriveApp.getFileById(data.fileId);
+      var dlBlob = dlFile.getBlob();
+      return ContentService.createTextOutput(JSON.stringify({
+        ok: true,
+        base64Data: Utilities.base64Encode(dlBlob.getBytes()),
+        mimeType: dlBlob.getContentType() || 'application/pdf',
+        fileName: dlFile.getName(),
+        fileSize: dlFile.getSize()
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
     return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Unknown action' }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
@@ -1667,14 +1966,243 @@
             const dot = document.getElementById('driveStatusDot');
             const label = document.getElementById('driveBtnLabel');
             const disconnectBtn = document.getElementById('disconnectDriveBtn');
+            const syncBtn = document.getElementById('syncDriveBtn');
             if (isDriveConnected()) {
                 dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
                 label.textContent = 'Đã nối Drive';
                 disconnectBtn.classList.remove('hidden');
+                if (syncBtn) syncBtn.classList.remove('hidden');
             } else {
                 dot.className = 'w-2 h-2 rounded-full bg-stone-400';
                 label.textContent = 'Kết nối Drive';
                 disconnectBtn.classList.add('hidden');
+                if (syncBtn) syncBtn.classList.add('hidden');
+            }
+        }
+
+        function setSyncButtonLoading(loading) {
+            state.isSyncingDrive = loading;
+            const btn = document.getElementById('syncDriveBtn');
+            const icon = document.getElementById('syncDriveIcon');
+            const label = document.getElementById('syncDriveLabel');
+            if (btn) btn.disabled = loading;
+            if (icon) icon.classList.toggle('animate-spin', loading);
+            if (label) label.textContent = loading ? 'Đang đồng bộ...' : 'Đồng bộ';
+        }
+
+        function guessSubjectFromFilename(fileName) {
+            const raw = String(fileName || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+            if (/\b(vat\s*li|vat\s*ly|li|ly)\b/.test(raw)) return 'Vật lí';
+            if (/\b(hoa|hoa\s*hoc)\b/.test(raw)) return 'Hóa học';
+            if (/\b(sinh|sinh\s*hoc)\b/.test(raw)) return 'Sinh học';
+            if (/\b(van|ngu\s*van)\b/.test(raw)) return 'Ngữ văn';
+            if (/\b(anh|english|tieng\s*anh)\b/.test(raw)) return 'Tiếng Anh';
+            if (/\b(su|lich\s*su)\b/.test(raw)) return 'Lịch sử';
+            if (/\b(dia|dia\s*li|dia\s*ly)\b/.test(raw)) return 'Địa lí';
+            if (/\b(gdkt|gdcd|kinh\s*te|phap\s*luat)\b/.test(raw)) return 'GDKT&PL';
+            if (/\b(tin|tin\s*hoc)\b/.test(raw)) return 'Tin học';
+            return 'Toán';
+        }
+
+        function base64ToBlob(base64, mimeType = 'application/pdf') {
+            const binary = atob(base64);
+            const len = binary.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return new Blob([bytes], { type: mimeType });
+        }
+
+        async function driveCall(payload) {
+            const res = await fetch(state.driveScriptUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!data.ok) throw new Error(data.error || 'Yêu cầu Google Drive thất bại.');
+            return data;
+        }
+
+        async function driveSaveMetadata() {
+            if (!isDriveConnected()) return false;
+            const payload = {
+                updatedAt: new Date().toISOString(),
+                settings: {
+                    goal: state.goal,
+                    uniSchool: state.uniSchool,
+                    uniBlock: state.uniBlock,
+                    uniTargetScore: state.uniTargetScore,
+                    examTargetDate: state.examTargetDate,
+                    examTargetName: state.examTargetName
+                },
+                exams: state.exams.map(({ pdfBlob, ...meta }) => meta)
+            };
+            await driveCall({
+                action: 'saveMeta',
+                folderId: state.driveFolderId,
+                metaFileName: DRIVE_META_FILENAME,
+                content: JSON.stringify(payload, null, 2)
+            });
+            return true;
+        }
+
+        async function driveDownloadPdf(driveFileId) {
+            const data = await driveCall({
+                action: 'download',
+                fileId: driveFileId
+            });
+            return base64ToBlob(data.base64Data, data.mimeType || 'application/pdf');
+        }
+
+        async function syncWithGoogleDrive({ silent = false } = {}) {
+            if (!isDriveConnected() || state.isSyncingDrive) return;
+            setSyncButtonLoading(true);
+            try {
+                // 1. Lấy danh sách file PDF hiện có & file dữ liệu đồng bộ trên Drive
+                const remote = await driveCall({
+                    action: 'syncList',
+                    folderId: state.driveFolderId,
+                    metaFileName: DRIVE_META_FILENAME
+                });
+
+                const driveFiles = Array.isArray(remote.files) ? remote.files : [];
+                const driveFileMap = new Map(driveFiles.map(f => [f.fileId, f]));
+                const remoteMeta = remote.meta && typeof remote.meta === 'object' ? remote.meta : null;
+                const remoteExams = remoteMeta && Array.isArray(remoteMeta.exams) ? remoteMeta.exams : [];
+
+                // Áp dụng cài đặt từ Drive nếu thiết bị này chưa có đề nào
+                if (remoteMeta && remoteMeta.settings && state.exams.length === 0) {
+                    const s = remoteMeta.settings;
+                    if (s.goal) { state.goal = Number(s.goal); localStorage.setItem('khode_goal', String(state.goal)); }
+                    if (s.uniSchool) { state.uniSchool = s.uniSchool; localStorage.setItem('khode_uni_school', s.uniSchool); }
+                    if (s.uniBlock && EXAM_BLOCKS[s.uniBlock]) { state.uniBlock = s.uniBlock; localStorage.setItem('khode_uni_block', s.uniBlock); }
+                    if (s.uniTargetScore) { state.uniTargetScore = Number(s.uniTargetScore); localStorage.setItem('khode_uni_target', String(state.uniTargetScore)); }
+                    if (s.examTargetDate) { state.examTargetDate = s.examTargetDate; localStorage.setItem('khode_exam_target_date', s.examTargetDate); }
+                    if (s.examTargetName) { state.examTargetName = s.examTargetName; localStorage.setItem('khode_exam_target_name', s.examTargetName); }
+                    updateCountdownUI();
+                }
+
+                const localById = new Map(state.exams.map(e => [e.id, e]));
+                const localByDriveId = new Map(state.exams.filter(e => e.driveFileId).map(e => [e.driveFileId, e]));
+                const mergedMap = new Map();
+
+                let addedCount = 0;
+                let uploadedLocalCount = 0;
+                let removedCount = 0;
+
+                // 2. Xử lý các đề cục bộ: nếu file đã bị xóa trực tiếp trên Drive thì gỡ khỏi web; nếu chưa lên Drive thì đẩy lên
+                for (const localEx of state.exams) {
+                    if (localEx.driveFileId) {
+                        if (!driveFileMap.has(localEx.driveFileId)) {
+                            await dbAPI.delete(localEx.id);
+                            removedCount++;
+                            continue;
+                        }
+                        mergedMap.set(localEx.id, localEx);
+                    } else if (localEx.pdfBlob) {
+                        // Đề tạo lúc offline chưa có trên Drive -> tự đẩy lên Drive
+                        try {
+                            const up = await driveUploadPdf(localEx.pdfBlob, localEx.fileName || `${localEx.title}.pdf`);
+                            localEx.driveFileId = up.fileId;
+                            localEx.driveUrl = up.url;
+                            localEx.updatedAt = new Date().toISOString();
+                            driveFileMap.set(up.fileId, {
+                                fileId: up.fileId,
+                                name: localEx.fileName,
+                                size: localEx.fileSize,
+                                url: up.url,
+                                createdAt: localEx.createdAt
+                            });
+                            await dbAPI.put(localEx);
+                            uploadedLocalCount++;
+                        } catch (_) {}
+                        mergedMap.set(localEx.id, localEx);
+                    } else {
+                        mergedMap.set(localEx.id, localEx);
+                    }
+                }
+
+                // 3. Hợp nhất metadata từ Drive (khode_sync_data.json)
+                for (const rEx of remoteExams) {
+                    if (rEx.driveFileId && !driveFileMap.has(rEx.driveFileId)) continue;
+                    const existingLocal = localById.get(rEx.id) || (rEx.driveFileId ? localByDriveId.get(rEx.driveFileId) : null);
+                    if (existingLocal) {
+                        const rTime = new Date(rEx.updatedAt || rEx.createdAt || 0).getTime();
+                        const lTime = new Date(existingLocal.updatedAt || existingLocal.createdAt || 0).getTime();
+                        const chosen = rTime >= lTime
+                            ? { ...existingLocal, ...rEx, pdfBlob: existingLocal.pdfBlob || null }
+                            : existingLocal;
+                        mergedMap.set(chosen.id, chosen);
+                    } else {
+                        const newEntry = { ...rEx, pdfBlob: null };
+                        mergedMap.set(newEntry.id, newEntry);
+                        addedCount++;
+                    }
+                }
+
+                // 4. Tự động phát hiện các file PDF tải trực tiếp lên thư mục Google Drive (chưa có trong metadata)
+                const knownDriveIds = new Set(
+                    Array.from(mergedMap.values()).map(e => e.driveFileId).filter(Boolean)
+                );
+                for (const f of driveFiles) {
+                    if (knownDriveIds.has(f.fileId)) continue;
+                    const discovered = {
+                        id: `drive_${f.fileId}`,
+                        title: f.name.replace(/\.pdf$/i, ''),
+                        subject: guessSubjectFromFilename(f.name),
+                        score: null,
+                        date: f.createdAt ? f.createdAt.slice(0, 10) : getLocalDateStr(),
+                        duration: null,
+                        notes: 'Đồng bộ từ Google Drive (bấm nút Sửa để cập nhật môn học & điểm số).',
+                        fileName: f.name,
+                        fileSize: f.size || 0,
+                        pdfBlob: null,
+                        driveFileId: f.fileId,
+                        driveUrl: f.url,
+                        createdAt: f.createdAt || new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    };
+                    mergedMap.set(discovered.id, discovered);
+                    addedCount++;
+                }
+
+                // 5. Lưu toàn bộ danh sách đã hợp nhất vào IndexedDB & cập nhật lại metadata lên Drive
+                const finalExams = Array.from(mergedMap.values());
+                for (const ex of finalExams) {
+                    await dbAPI.put(ex);
+                }
+                state.exams = finalExams;
+                renderAll();
+
+                // Đẩy lại bản metadata mới nhất lên Drive nếu có thay đổi
+                if (addedCount > 0 || uploadedLocalCount > 0 || removedCount > 0 || !remoteMeta) {
+                    try { await driveSaveMetadata(); } catch (_) {}
+                }
+
+                if (!silent) {
+                    const parts = [];
+                    if (addedCount > 0) parts.push(`+${addedCount} đề từ Drive`);
+                    if (uploadedLocalCount > 0) parts.push(`đẩy lên ${uploadedLocalCount} đề`);
+                    if (removedCount > 0) parts.push(`gỡ ${removedCount} đề đã xóa trên Drive`);
+                    showToast(parts.length ? `Đồng bộ xong: ${parts.join(', ')}.` : 'Dữ liệu đã khớp 100% với Google Drive!');
+                } else if (addedCount > 0 || removedCount > 0) {
+                    showToast(`Đã tự động đồng bộ từ Google Drive (${state.exams.length} đề).`);
+                }
+            } catch (err) {
+                console.error(err);
+                const msg = String(err.message || '');
+                if (msg.includes('Unknown action')) {
+                    showToast('Hãy cập nhật mã Apps Script mới trong mục "Đã nối Drive" để dùng đồng bộ 2 chiều!', 'error');
+                } else if (!silent) {
+                    showToast(`Lỗi đồng bộ Drive: ${msg || 'Không thể kết nối.'}`, 'error');
+                }
+            } finally {
+                setSyncButtonLoading(false);
             }
         }
 
@@ -1884,43 +2412,43 @@
             setTimeout(() => {
                 toast.classList.add('translate-y-2', 'opacity-0');
                 setTimeout(() => toast.remove(), 300);
-            }, 3000);
+            }, 3200);
         }
 
         function launchPaperConfetti() {
-            const colors = ['#2563EB', '#38BDF8', '#F59E0B', '#FB7185', '#60A5FA'];
-            const originX = window.innerWidth / 2;
-            const originY = window.innerHeight * 0.35;
-            for (let i = 0; i < 28; i++) {
+            const colors = ['#2563EB', '#38BDF8', '#F59E0B', '#FB7185', '#10B981'];
+            const count = 28;
+            for (let i = 0; i < count; i++) {
                 const piece = document.createElement('span');
                 piece.className = 'paper-confetti';
                 const size = 6 + Math.random() * 6;
                 piece.style.width = `${size}px`;
-                piece.style.height = `${size * 0.65}px`;
+                piece.style.height = `${size * 0.6}px`;
                 piece.style.backgroundColor = colors[i % colors.length];
-                piece.style.left = `${originX}px`;
-                piece.style.top = `${originY}px`;
-                piece.style.setProperty('--tx', `${(Math.random() - 0.5) * 340}px`);
-                piece.style.setProperty('--ty', `${(Math.random() - 0.35) * 280 + 80}px`);
+                piece.style.left = `${45 + (Math.random() - 0.5) * 20}vw`;
+                piece.style.top = `${35 + (Math.random() - 0.5) * 10}vh`;
+                piece.style.setProperty('--tx', `${(Math.random() - 0.5) * 320}px`);
+                piece.style.setProperty('--ty', `${-120 - Math.random() * 140 + 340}px`);
                 piece.style.setProperty('--rot', `${(Math.random() - 0.5) * 720}deg`);
                 document.body.appendChild(piece);
-                setTimeout(() => piece.remove(), 1300);
+                setTimeout(() => piece.remove(), 1350);
             }
         }
 
         /**
-         * 6. TÍNH TOÁN THỐNG KÊ, BIỂU ĐỒ & RENDER GIAO DIỆN
+         * 6. THỐNG KÊ, CHUỖI NGÀY, MỤC TIÊU ĐẠI HỌC & HUY HIỆU
          */
         function calculateStreak(exams) {
-            if (!exams.length) return 0;
-            const dateSet = new Set(exams.map(e => e.date).filter(Boolean));
+            const dateSet = new Set((exams || []).map(e => e.date).filter(Boolean));
+            if (!dateSet.size) return 0;
+
             const today = new Date();
             const todayStr = getLocalDateStr(today);
             const yesterday = new Date(today);
-            yesterday.setDate(yesterday.getDate() - 1);
+            yesterday.setDate(today.getDate() - 1);
             const yesterdayStr = getLocalDateStr(yesterday);
 
-            let cursor;
+            let cursor = null;
             if (dateSet.has(todayStr)) {
                 cursor = new Date(today);
             } else if (dateSet.has(yesterdayStr)) {
@@ -1939,39 +2467,48 @@
 
         function countExamsThisWeek(exams) {
             const now = new Date();
-            const day = now.getDay(); // 0 = CN, 1 = T2 ...
-            const diffToMonday = day === 0 ? 6 : day - 1;
-            const monday = new Date(now);
-            monday.setDate(now.getDate() - diffToMonday);
+            const dayOfWeek = (now.getDay() + 6) % 7; // Thứ 2 = 0 ... Chủ nhật = 6
+            const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dayOfWeek);
             const mondayStr = getLocalDateStr(monday);
-            return exams.filter(e => e.date && e.date >= mondayStr).length;
+            const todayStr = getLocalDateStr(now);
+            return (exams || []).filter(e => e.date && e.date >= mondayStr && e.date <= todayStr).length;
         }
 
         function renderDashboard() {
             const total = state.exams.length;
-            const goal = Math.max(1, state.goal || 50);
-            const percent = Math.min(100, Math.round((total / goal) * 100));
+            const goal = Math.max(1, Number(state.goal) || 50);
+            const pct = Math.min(100, Math.round((total / goal) * 100));
 
-            document.getElementById('statTotalExams').textContent = total;
-            document.getElementById('statGoalRatio').textContent = `/ ${goal} đề`;
-            document.getElementById('statGoalPercent').textContent = `${percent}%`;
-            document.getElementById('statGoalBar').style.width = `${percent}%`;
+            const totalEl = document.getElementById('statTotalExams');
+            const ratioEl = document.getElementById('statGoalRatio');
+            const pctEl = document.getElementById('statGoalPercent');
+            const barEl = document.getElementById('statGoalBar');
+            if (totalEl) totalEl.textContent = String(total);
+            if (ratioEl) ratioEl.textContent = `/ ${goal} đề`;
+            if (pctEl) pctEl.textContent = `${pct}%`;
+            if (barEl) barEl.style.width = `${pct}%`;
 
-            document.getElementById('statStreak').textContent = calculateStreak(state.exams);
-            document.getElementById('statWeekCount').textContent = `${countExamsThisWeek(state.exams)} đề`;
-
-            if (total > 0) {
-                const scores = state.exams.map(e => Number(e.score)).filter(n => !isNaN(n));
-                const avg = scores.reduce((sum, v) => sum + v, 0) / scores.length;
+            const streak = calculateStreak(state.exams);
+            const weekCount = countExamsThisWeek(state.exams);
+            const streakEl = document.getElementById('statStreak');
+            const weekEl = document.getElementById('statWeekCount');
+            if (streakEl) streakEl.textContent = String(streak);
+            if (weekEl) weekEl.textContent = `${weekCount} đề`;
+            const scores = state.exams
+                .filter(e => e.score !== null && e.score !== '' && !isNaN(Number(e.score)))
+                .map(e => Number(e.score));
+            const avgEl = document.getElementById('statAvgScore');
+            const maxEl = document.getElementById('statMaxScore');
+            if (scores.length) {
+                const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
                 const max = Math.max(...scores);
-                document.getElementById('statAvgScore').textContent = avg.toFixed(2).replace(/\.00$/, '');
-                document.getElementById('statMaxScore').textContent = `${max.toFixed(2).replace(/\.00$/, '')} đ`;
+                if (avgEl) avgEl.textContent = avg.toFixed(2).replace(/\.00$/, '');
+                if (maxEl) maxEl.textContent = `${max.toFixed(2).replace(/\.00$/, '')} / 10`;
             } else {
-                document.getElementById('statAvgScore').textContent = '--';
-                document.getElementById('statMaxScore').textContent = '--';
+                if (avgEl) avgEl.textContent = '--';
+                if (maxEl) maxEl.textContent = '--';
             }
 
-            // Cấp bậc hiện tại
             let currentRank = RANKS[0];
             let nextRank = null;
             for (let i = 0; i < RANKS.length; i++) {
@@ -1980,140 +2517,733 @@
                     nextRank = RANKS[i + 1] || null;
                 }
             }
-            document.getElementById('rankBadgeTag').textContent = `Cấp ${currentRank.level}`;
-            document.getElementById('rankTitle').textContent = currentRank.name;
-            document.getElementById('rankSubtitle').textContent = nextRank
-                ? `Giải thêm ${nextRank.min - total} đề để đạt "${nextRank.name}".`
-                : 'Bạn đã đạt cấp bậc cao nhất. Tiếp tục giữ vững phong độ nhé!';
+
+            const rankTagEl = document.getElementById('rankBadgeTag');
+            const rankTitleEl = document.getElementById('rankTitle');
+            const rankSubEl = document.getElementById('rankSubtitle');
+            if (rankTagEl) rankTagEl.textContent = `Cấp ${currentRank.level}`;
+            if (rankTitleEl) rankTitleEl.textContent = currentRank.name;
+            if (rankSubEl) {
+                rankSubEl.textContent = nextRank
+                    ? `Giải thêm ${nextRank.min - total} đề để đạt "${nextRank.name}".`
+                    : 'Bạn đã chạm mốc cấp bậc cao nhất — sẵn sàng bước vào phòng thi!';
+            }
+        }
+
+        function getUniProgress() {
+            const blockMeta = EXAM_BLOCKS[state.uniBlock] || EXAM_BLOCKS.A00;
+            const target = Math.max(1, Number(state.uniTargetScore) || 26.5);
+            let completedSubjects = 0;
+            let totalEstimated = 0;
+
+            const subjectsDetail = blockMeta.subjects.map(subName => {
+                const subScores = state.exams
+                    .filter(e => e.subject === subName && e.score !== null && e.score !== '' && !isNaN(Number(e.score)))
+                    .map(e => Number(e.score));
+                if (subScores.length) {
+                    const avg = subScores.reduce((a, b) => a + b, 0) / subScores.length;
+                    completedSubjects++;
+                    totalEstimated += avg;
+                    return { name: subName, avg, count: subScores.length };
+                }
+                return { name: subName, avg: null, count: 0 };
+            });
+
+            const gap = totalEstimated - target;
+            const pct = Math.min(100, Math.round((totalEstimated / target) * 100));
+            return { blockMeta, target, subjectsDetail, completedSubjects, totalEstimated, gap, pct };
+        }
+
+        function renderUniGoal() {
+            const uni = getUniProgress();
+            const schoolEl = document.getElementById('uniSchoolDisplay');
+            const blockBadgeEl = document.getElementById('uniBlockBadge');
+            const totalEl = document.getElementById('uniEstimatedTotal');
+            const targetTextEl = document.getElementById('uniTargetScoreText');
+            const gapBadgeEl = document.getElementById('uniGapBadge');
+            const barEl = document.getElementById('uniProgressBar');
+            const gridEl = document.getElementById('uniSubjectsGrid');
+            const hintEl = document.getElementById('uniStatusHint');
+
+            if (schoolEl) schoolEl.textContent = state.uniSchool || 'Mục tiêu Đại học';
+            if (blockBadgeEl) blockBadgeEl.textContent = uni.blockMeta.name.split(' (')[0];
+            if (targetTextEl) targetTextEl.textContent = `/ ${uni.target.toFixed(1).replace(/\.0$/, '')} điểm`;
+
+            if (uni.completedSubjects > 0) {
+                if (totalEl) totalEl.textContent = uni.totalEstimated.toFixed(2).replace(/\.00$/, '');
+                if (barEl) barEl.style.width = `${uni.pct}%`;
+            } else {
+                if (totalEl) totalEl.textContent = '--';
+                if (barEl) barEl.style.width = '0%';
+            }
+
+            if (gapBadgeEl) {
+                if (uni.completedSubjects < 3) {
+                    gapBadgeEl.textContent = `Còn thiếu ${3 - uni.completedSubjects} môn`;
+                    gapBadgeEl.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/20';
+                } else if (uni.gap >= 0) {
+                    gapBadgeEl.textContent = `Vượt +${uni.gap.toFixed(2).replace(/\.00$/, '')}đ`;
+                    gapBadgeEl.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25';
+                } else {
+                    gapBadgeEl.textContent = `Thiếu ${Math.abs(uni.gap).toFixed(2).replace(/\.00$/, '')}đ`;
+                    gapBadgeEl.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/25';
+                }
+            }
+
+            if (gridEl) {
+                gridEl.innerHTML = uni.subjectsDetail.map(item => `
+                    <div class="p-2.5 rounded-xl bg-white/50 dark:bg-white/5 border border-white/75 dark:border-white/10 text-center">
+                        <div class="text-[11px] font-medium text-paper-muted dark:text-charcoal-muted truncate">${escapeHtml(item.name)}</div>
+                        <div class="font-serif text-lg font-bold mt-0.5 ${item.avg !== null ? 'text-blue-600 dark:text-sky-400' : 'text-slate-400 dark:text-slate-500'}">
+                            ${item.avg !== null ? item.avg.toFixed(2).replace(/\.00$/, '') : '--'}
+                        </div>
+                        <div class="text-[10px] text-paper-muted dark:text-charcoal-muted">${item.count} đề</div>
+                    </div>
+                `).join('');
+            }
+
+            if (hintEl) {
+                if (uni.completedSubjects === 3 && uni.gap >= 0) {
+                    hintEl.textContent = 'Tuyệt vời! Điểm trung bình 3 môn hiện tại đã vượt điểm chuẩn mục tiêu.';
+                } else if (uni.completedSubjects === 3) {
+                    const perSub = (Math.abs(uni.gap) / 3).toFixed(2);
+                    hintEl.textContent = `Cố lên! Chỉ cần tăng trung bình khoảng +${perSub} điểm mỗi môn là chạm điểm chuẩn.`;
+                } else {
+                    hintEl.textContent = 'Điểm từng môn được tính tự động từ điểm trung bình các đề bạn đã giải.';
+                }
+            }
+        }
+
+        function computeBadges() {
+            const total = state.exams.length;
+            const streak = calculateStreak(state.exams);
+            const scores = state.exams
+                .filter(e => e.score !== null && e.score !== '' && !isNaN(Number(e.score)))
+                .map(e => Number(e.score));
+            const count9Plus = scores.filter(s => s >= 9).length;
+            const count10 = scores.filter(s => s >= 10).length;
+            const uni = getUniProgress();
+            const beatUni = uni.completedSubjects === 3 && uni.gap >= 0;
+
+            return [
+                {
+                    id: 'first_step',
+                    title: 'Bước Chân Đầu',
+                    desc: 'Hoàn thành và lưu đề thi THPT đầu tiên vào sổ tay.',
+                    icon: 'rocket',
+                    gradient: 'from-sky-400 to-blue-600',
+                    glow: 'shadow-blue-500/35',
+                    current: Math.min(total, 1),
+                    target: 1,
+                    unit: 'đề',
+                    unlocked: total >= 1,
+                    shortLabel: 'Đã khai bút'
+                },
+                {
+                    id: 'streak_3',
+                    title: 'Giữ Lửa 3 Ngày',
+                    desc: 'Duy trì chuỗi luyện đề 3 ngày liên tiếp không nghỉ.',
+                    icon: 'flame',
+                    gradient: 'from-amber-400 to-orange-600',
+                    glow: 'shadow-orange-500/35',
+                    current: Math.min(streak, 3),
+                    target: 3,
+                    unit: 'ngày',
+                    unlocked: streak >= 3,
+                    shortLabel: '3 ngày cháy'
+                },
+                {
+                    id: 'streak_7',
+                    title: 'Siêu Chuỗi 7 Ngày',
+                    desc: 'Kỷ luật thép với chuỗi 7 ngày luyện đề liên tiếp.',
+                    icon: 'zap',
+                    gradient: 'from-rose-500 via-pink-500 to-amber-500',
+                    glow: 'shadow-rose-500/35',
+                    current: Math.min(streak, 7),
+                    target: 7,
+                    unit: 'ngày',
+                    unlocked: streak >= 7,
+                    shortLabel: 'Siêu kỷ luật'
+                },
+                {
+                    id: 'score_9',
+                    title: 'Chạm Mốc 9+',
+                    desc: 'Đạt từ 9.0 điểm trở lên ở ít nhất 1 đề thi.',
+                    icon: 'star',
+                    gradient: 'from-amber-400 to-yellow-500',
+                    glow: 'shadow-amber-500/35',
+                    current: Math.min(count9Plus, 1),
+                    target: 1,
+                    unit: 'đề 9+',
+                    unlocked: count9Plus >= 1,
+                    shortLabel: 'Đẳng cấp 9+'
+                },
+                {
+                    id: 'score_10',
+                    title: 'Điểm 10 Tuyệt Đối',
+                    desc: 'Chinh phục trọn vẹn điểm 10/10 trong một đề thi.',
+                    icon: 'crown',
+                    gradient: 'from-fuchsia-500 to-purple-600',
+                    glow: 'shadow-purple-500/35',
+                    current: Math.min(count10, 1),
+                    target: 1,
+                    unit: 'điểm 10',
+                    unlocked: count10 >= 1,
+                    shortLabel: 'Hoàn hảo 10đ'
+                },
+                {
+                    id: 'ten_exams',
+                    title: 'Bền Bỉ 10 Đề',
+                    desc: 'Tích lũy đủ 10 đề thi đã giải trong thư viện.',
+                    icon: 'layers',
+                    gradient: 'from-cyan-400 to-blue-600',
+                    glow: 'shadow-cyan-500/35',
+                    current: Math.min(total, 10),
+                    target: 10,
+                    unit: 'đề',
+                    unlocked: total >= 10,
+                    shortLabel: '10+ đề giải'
+                },
+                {
+                    id: 'full_block',
+                    title: 'Cân Đủ Khối Thi',
+                    desc: `Có điểm luyện đề ở cả 3 môn trong ${uni.blockMeta.name.split(' (')[0]}.`,
+                    icon: 'compass',
+                    gradient: 'from-teal-400 to-emerald-600',
+                    glow: 'shadow-emerald-500/35',
+                    current: uni.completedSubjects,
+                    target: 3,
+                    unit: 'môn',
+                    unlocked: uni.completedSubjects >= 3,
+                    shortLabel: 'Đủ 3 môn khối'
+                },
+                {
+                    id: 'beat_uni',
+                    title: 'Vượt Điểm Chuẩn',
+                    desc: 'Tổng điểm trung bình 3 môn khối thi đạt hoặc vượt điểm chuẩn mục tiêu.',
+                    icon: 'graduation-cap',
+                    gradient: 'from-indigo-500 via-blue-500 to-sky-400',
+                    glow: 'shadow-indigo-500/35',
+                    current: beatUni ? 1 : 0,
+                    target: 1,
+                    unit: 'mục tiêu',
+                    unlocked: beatUni,
+                    shortLabel: 'Sẵn sàng đỗ NV1'
+                }
+            ];
+        }
+
+        window.openBadgeModal = function(badgeId) {
+            const badge = (state.currentBadges || []).find(b => b.id === badgeId);
+            if (!badge) return;
+
+            const pct = Math.min(100, Math.round((badge.current / Math.max(1, badge.target)) * 100));
+            const wrap = document.getElementById('badgeModalMedalWrap');
+            const status = document.getElementById('badgeModalStatus');
+            const title = document.getElementById('badgeModalTitle');
+            const desc = document.getElementById('badgeModalDesc');
+            const progText = document.getElementById('badgeModalProgressText');
+            const progBar = document.getElementById('badgeModalProgressBar');
+
+            if (wrap) {
+                wrap.className = `w-24 h-24 mx-auto rounded-3xl flex items-center justify-center shadow-xl mb-4 bg-gradient-to-br ${badge.gradient} text-white ${badge.unlocked ? `tiktok-badge-medal ${badge.glow}` : 'grayscale opacity-50'}`;
+                wrap.innerHTML = `<i data-lucide="${badge.icon}" class="w-11 h-11"></i>`;
+            }
+            if (status) {
+                status.textContent = badge.unlocked ? 'ĐÃ MỞ KHÓA' : 'CHƯA MỞ KHÓA';
+                status.className = `inline-block px-3 py-0.5 rounded-full text-[11px] font-bold mb-2 ${
+                    badge.unlocked
+                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-slate-500/15 text-slate-600 dark:text-slate-300'
+                }`;
+            }
+            if (title) title.textContent = badge.title;
+            if (desc) desc.textContent = badge.desc;
+            if (progText) progText.textContent = `${badge.current} / ${badge.target} ${badge.unit}`;
+            if (progBar) {
+                progBar.className = `h-full rounded-full transition-all duration-500 bg-gradient-to-r ${badge.gradient}`;
+                progBar.style.width = `${pct}%`;
+            }
+            showModal('badgeModal');
+        };
+
+        /**
+         * 6.5. VẼ & TẢI ẢNH CHUỖI NGÀY LUYỆN ĐỀ CHUẨN 9:16 (1080 × 1920)
+         */
+        function drawRoundRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 3) {
+            const words = String(text || '').split(/\s+/);
+            let line = '';
+            let lines = [];
+            for (let i = 0; i < words.length; i++) {
+                const testLine = line ? `${line} ${words[i]}` : words[i];
+                if (ctx.measureText(testLine).width > maxWidth && line) {
+                    lines.push(line);
+                    line = words[i];
+                } else {
+                    line = testLine;
+                }
+            }
+            if (line) lines.push(line);
+            if (lines.length > maxLines) {
+                lines = lines.slice(0, maxLines);
+                lines[maxLines - 1] = lines[maxLines - 1].replace(/\.*$/, '') + '...';
+            }
+            lines.forEach((l, idx) => {
+                ctx.fillText(l, x, y + idx * lineHeight);
+            });
+            return lines.length;
+        }
+
+        function renderStreakStoryCanvas() {
+            const canvas = document.getElementById('streakCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const W = 1080;
+            const H = 1920;
+
+            const themes = {
+                tiktok: {
+                    bg1: '#0A0B14', bg2: '#1C0D1D', bg3: '#2B1410',
+                    orb1: 'rgba(244, 63, 94, 0.34)', orb2: 'rgba(245, 158, 11, 0.30)', orb3: 'rgba(56, 189, 248, 0.18)',
+                    accent1: '#FB7185', accent2: '#F59E0B', badgeBg: 'rgba(251, 113, 133, 0.16)'
+                },
+                cobalt: {
+                    bg1: '#070D1B', bg2: '#0E1C36', bg3: '#0B2447',
+                    orb1: 'rgba(56, 189, 248, 0.32)', orb2: 'rgba(37, 99, 235, 0.32)', orb3: 'rgba(245, 158, 11, 0.20)',
+                    accent1: '#38BDF8', accent2: '#60A5FA', badgeBg: 'rgba(56, 189, 248, 0.16)'
+                },
+                sunrise: {
+                    bg1: '#110D24', bg2: '#27174A', bg3: '#43202E',
+                    orb1: 'rgba(192, 132, 252, 0.30)', orb2: 'rgba(251, 146, 60, 0.30)', orb3: 'rgba(56, 189, 248, 0.18)',
+                    accent1: '#FBBF24', accent2: '#F472B6', badgeBg: 'rgba(251, 191, 36, 0.16)'
+                }
+            };
+            const t = themes[state.streakTheme] || themes.tiktok;
+
+            // 1. Nền gradient 9:16
+            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+            bgGrad.addColorStop(0, t.bg1);
+            bgGrad.addColorStop(0.55, t.bg2);
+            bgGrad.addColorStop(1, t.bg3);
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Quầng sáng mờ (Glow orbs)
+            const drawOrb = (cx, cy, r, color) => {
+                const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+                g.addColorStop(0, color);
+                g.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = g;
+                ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+            };
+            drawOrb(220, 320, 460, t.orb1);
+            drawOrb(860, 620, 500, t.orb2);
+            drawOrb(540, 1520, 540, t.orb3);
+
+            // Lưới chấm bi tinh tế
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.055)';
+            for (let gx = 48; gx < W; gx += 48) {
+                for (let gy = 48; gy < H; gy += 48) {
+                    ctx.beginPath();
+                    ctx.arc(gx, gy, 1.8, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // Lấy dữ liệu thực tế
+            const streak = calculateStreak(state.exams);
+            const totalExams = state.exams.length;
+            const scores = state.exams
+                .filter(e => e.score !== null && e.score !== '' && !isNaN(Number(e.score)))
+                .map(e => Number(e.score));
+            const avgScore = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2).replace(/\.00$/, '') : '--';
+            const weekCount = countExamsThisWeek(state.exams);
+            const uni = getUniProgress();
+            const unlockedBadges = (state.currentBadges || []).filter(b => b.unlocked).length;
+            const totalBadges = (state.currentBadges || []).length || 8;
+
+            let currentRank = RANKS[0];
+            for (const r of RANKS) {
+                if (totalExams >= r.min) currentRank = r;
+            }
+
+            const [ty, tm, td] = (state.examTargetDate || getDefaultExamDate()).split('-').map(Number);
+            const diffDays = Math.max(0, Math.floor((new Date(ty, (tm || 6) - 1, td || 11, 7, 30, 0).getTime() - Date.now()) / 86400000));
+            const { today, text: quoteText } = getOrRefreshDailyQuote();
+
+            // 2. Thanh trên cùng (Brand pill + ngày)
+            ctx.save();
+            drawRoundRect(ctx, 290, 110, 500, 68, 34);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.20)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#F8FAFC';
+            ctx.font = '700 26px "Be Vietnam Pro", system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`KHO ĐỀ THPT  •  ${formatDateVN(today)}`, W / 2, 145);
+            ctx.restore();
+
+            // 3. Tâm điểm: Biểu tượng Ngọn lửa chuỗi ngày & Số Streak lớn
+            const cx = W / 2;
+            const flameCenterY = 470;
+
+            // Vòng tròn hào quang
+            const ringGrad = ctx.createRadialGradient(cx, flameCenterY, 40, cx, flameCenterY, 210);
+            ringGrad.addColorStop(0, 'rgba(251, 146, 60, 0.42)');
+            ringGrad.addColorStop(0.65, 'rgba(244, 63, 94, 0.16)');
+            ringGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = ringGrad;
+            ctx.beginPath();
+            ctx.arc(cx, flameCenterY, 210, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Vòng kính tròn đựng ngọn lửa
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, flameCenterY, 138, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+            ctx.fill();
+            ctx.lineWidth = 3;
+            const ringStroke = ctx.createLinearGradient(cx - 138, flameCenterY - 138, cx + 138, flameCenterY + 138);
+            ringStroke.addColorStop(0, t.accent1);
+            ringStroke.addColorStop(1, t.accent2);
+            ctx.strokeStyle = ringStroke;
+            ctx.stroke();
+
+            // Vẽ ngọn lửa vector sắc nét
+            ctx.save();
+            ctx.translate(cx, flameCenterY + 12);
+            const flameOuter = ctx.createLinearGradient(0, -105, 0, 80);
+            flameOuter.addColorStop(0, '#FDE047');
+            flameOuter.addColorStop(0.45, '#F97316');
+            flameOuter.addColorStop(1, '#E11D48');
+            ctx.fillStyle = flameOuter;
+            ctx.beginPath();
+            ctx.moveTo(0, -98);
+            ctx.bezierCurveTo(38, -58, 72, -16, 66, 32);
+            ctx.bezierCurveTo(62, 68, 34, 88, 0, 88);
+            ctx.bezierCurveTo(-36, 88, -66, 66, -66, 26);
+            ctx.bezierCurveTo(-66, -12, -38, -32, -26, -54);
+            ctx.bezierCurveTo(-22, -26, -8, -16, -6, -34);
+            ctx.bezierCurveTo(-4, -62, -10, -82, 0, -98);
+            ctx.closePath();
+            ctx.fill();
+
+            // Lõi lửa sáng bên trong
+            const flameInner = ctx.createLinearGradient(0, -25, 0, 72);
+            flameInner.addColorStop(0, '#FEF9C3');
+            flameInner.addColorStop(1, '#FB923C');
+            ctx.fillStyle = flameInner;
+            ctx.beginPath();
+            ctx.moveTo(0, -24);
+            ctx.bezierCurveTo(22, 4, 34, 24, 30, 48);
+            ctx.bezierCurveTo(26, 68, 12, 74, 0, 74);
+            ctx.bezierCurveTo(-14, 74, -28, 66, -28, 44);
+            ctx.bezierCurveTo(-28, 20, -14, 4, 0, -24);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+            ctx.restore();
+
+            // Số ngày Streak khổng lồ
+            const numGrad = ctx.createLinearGradient(0, 640, 0, 820);
+            numGrad.addColorStop(0, '#FFFFFF');
+            numGrad.addColorStop(1, '#FDE68A');
+            ctx.fillStyle = numGrad;
+            ctx.font = '700 185px "Lora", Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(streak), cx, 735);
+
+            // Nhãn "NGÀY LIÊN TIẾP"
+            ctx.fillStyle = t.accent1;
+            ctx.font = '700 40px "Be Vietnam Pro", system-ui, sans-serif';
+            ctx.fillText('NGÀY LUYỆN ĐỀ LIÊN TIẾP', cx, 860);
+
+            // Tên người học hoặc khẩu hiệu
+            const subtitle = state.userName.trim()
+                ? `${state.userName.trim()}  •  ${currentRank.name}`
+                : (streak > 0 ? `Đang giữ lửa cực cháy  •  ${currentRank.name}` : `Bắt đầu hành trình  •  ${currentRank.name}`);
+            ctx.fillStyle = 'rgba(241, 245, 249, 0.82)';
+            ctx.font = '500 30px "Be Vietnam Pro", system-ui, sans-serif';
+            ctx.fillText(subtitle, cx, 922);
+
+            // 4. Lưới 4 ô kính mờ thống kê (2x2)
+            const cardX = 88;
+            const cardW = 436;
+            const cardH = 190;
+            const gap = 32;
+            const startY = 1005;
+
+            const stats = [
+                { label: 'TỔNG ĐỀ ĐÃ GIẢI', value: `${totalExams} đề`, sub: `Tuần này: ${weekCount} đề` },
+                { label: 'ĐIỂM TRUNG BÌNH', value: `${avgScore} / 10`, sub: `Cấp ${currentRank.level} • ${currentRank.name}` },
+                { label: 'ĐẾM NGƯỢC THPT', value: `Còn ${diffDays} ngày`, sub: `Ngày thi: ${formatDateVN(state.examTargetDate)}` },
+                { label: 'HUY HIỆU TIKTOK', value: `${unlockedBadges} / ${totalBadges}`, sub: 'Huy hiệu đã mở khóa' }
+            ];
+
+            stats.forEach((st, idx) => {
+                const col = idx % 2;
+                const row = Math.floor(idx / 2);
+                const x = cardX + col * (cardW + gap);
+                const y = startY + row * (cardH + gap);
+
+                ctx.save();
+                drawRoundRect(ctx, x, y, cardW, cardH, 32);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'alphabetic';
+                ctx.fillStyle = 'rgba(203, 213, 225, 0.78)';
+                ctx.font = '600 22px "Be Vietnam Pro", system-ui, sans-serif';
+                ctx.fillText(st.label, x + 32, y + 54);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '700 50px "Lora", Georgia, serif';
+                ctx.fillText(st.value, x + 32, y + 120);
+
+                ctx.fillStyle = t.accent1;
+                ctx.font = '500 22px "Be Vietnam Pro", system-ui, sans-serif';
+                ctx.fillText(st.sub, x + 32, y + 162);
+                ctx.restore();
+            });
+
+            // 5. Thẻ Mục tiêu Đại học
+            const uniY = startY + 2 * (cardH + gap) + 8;
+            ctx.save();
+            drawRoundRect(ctx, cardX, uniY, W - cardX * 2, 185, 34);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = t.accent2;
+            ctx.font = '700 23px "Be Vietnam Pro", system-ui, sans-serif';
+            ctx.fillText(`MỤC TIÊU ĐẠI HỌC  •  ${uni.blockMeta.name.split(' (')[0].toUpperCase()}`, cardX + 36, uniY + 54);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '700 38px "Lora", Georgia, serif';
+            ctx.fillText(state.uniSchool || 'Mục tiêu Đại học', cardX + 36, uniY + 112);
+
+            const estText = uni.completedSubjects > 0
+                ? `Dự kiến: ${uni.totalEstimated.toFixed(2).replace(/\.00$/, '')} / ${uni.target.toFixed(1).replace(/\.0$/, '')} điểm`
+                : `Điểm chuẩn mục tiêu: ${uni.target.toFixed(1).replace(/\.0$/, '')} điểm`;
+            ctx.fillStyle = 'rgba(226, 232, 240, 0.88)';
+            ctx.font = '600 25px "Be Vietnam Pro", system-ui, sans-serif';
+            ctx.fillText(estText, cardX + 36, uniY + 156);
+            ctx.restore();
+
+            // 6. Lời nhắn hôm nay & Chân trang
+            const quoteY = uniY + 240;
+            ctx.save();
+            ctx.textAlign = 'center';
+            ctx.fillStyle = 'rgba(241, 245, 249, 0.78)';
+            ctx.font = 'italic 500 28px "Lora", Georgia, serif';
+            wrapCanvasText(ctx, `“${quoteText}”`, cx, quoteY, W - 180, 42, 2);
+
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
+            ctx.font = '600 22px "Be Vietnam Pro", system-ui, sans-serif';
+            ctx.fillText('NHẬT KÝ ÔN THI THPT  •  CHINH PHỤC KỲ THI QUỐC GIA', cx, H - 72);
+            ctx.restore();
+        }
+
+        function updateStreakThemeButtonsUI() {
+            document.querySelectorAll('.streak-theme-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-streak-theme') === state.streakTheme;
+                btn.classList.toggle('ring-2', isSelected);
+                btn.classList.toggle('ring-blue-500', isSelected);
+                btn.classList.toggle('scale-[1.03]', isSelected);
+            });
+        }
+
+        function openStreakShareModal() {
+            const nameInput = document.getElementById('streakNameInput');
+            if (nameInput) nameInput.value = state.userName;
+            updateStreakThemeButtonsUI();
+            showModal('streakShareModal');
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => renderStreakStoryCanvas());
+            } else {
+                renderStreakStoryCanvas();
+            }
+        }
+
+        function downloadStreakImage() {
+            renderStreakStoryCanvas();
+            const canvas = document.getElementById('streakCanvas');
+            if (!canvas) return;
+            const link = document.createElement('a');
+            link.download = `chuoi-on-thi-thpt-${getLocalDateStr()}-9x16.png`;
+            link.href = canvas.toDataURL('image/png', 1.0);
+            link.click();
+            showToast('Đã tải ảnh chuỗi 9:16 sắc nét về máy!');
+        }
+
+        function renderBadges() {
+            const grid = document.getElementById('badgesGrid');
+            const countTag = document.getElementById('badgeCountTag');
+            if (!grid) return;
+
+            const badges = computeBadges();
+            state.currentBadges = badges;
+            const unlockedCount = badges.filter(b => b.unlocked).length;
+            if (countTag) countTag.textContent = `${unlockedCount} / ${badges.length} đã mở`;
+
+            grid.innerHTML = badges.map(b => {
+                const pct = Math.min(100, Math.round((b.current / Math.max(1, b.target)) * 100));
+                return `
+                    <button type="button" onclick="openBadgeModal('${b.id}')"
+                        class="tiktok-badge-card ${b.unlocked ? 'is-unlocked' : 'is-locked'} text-center p-3 rounded-2xl border transition-all flex flex-col items-center justify-between ${
+                            b.unlocked
+                                ? 'bg-white/65 dark:bg-white/[0.08] border-white/90 dark:border-white/20 shadow-sm'
+                                : 'bg-white/30 dark:bg-white/[0.03] border-white/50 dark:border-white/10'
+                        }">
+                        <div class="relative mt-0.5">
+                            <div class="tiktok-badge-medal w-12 h-12 rounded-2xl bg-gradient-to-br ${b.gradient} ${b.unlocked ? `shadow-lg ${b.glow}` : ''} text-white flex items-center justify-center">
+                                <i data-lucide="${b.icon}" class="w-6 h-6"></i>
+                            </div>
+                            ${b.unlocked ? `
+                                <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center ring-2 ring-white dark:ring-slate-900">
+                                    <i data-lucide="check" class="w-2.5 h-2.5"></i>
+                                </span>
+                            ` : `
+                                <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 text-white flex items-center justify-center ring-2 ring-white dark:ring-slate-900">
+                                    <i data-lucide="lock" class="w-2.5 h-2.5"></i>
+                                </span>
+                            `}
+                        </div>
+                        <div class="mt-2.5 w-full">
+                            <div class="text-xs font-bold text-paper-ink dark:text-charcoal-ink truncate">${b.title}</div>
+                            <div class="text-[10px] text-paper-muted dark:text-charcoal-muted mt-0.5">
+                                ${b.unlocked ? b.shortLabel : `${b.current}/${b.target} ${b.unit}`}
+                            </div>
+                            <div class="w-full h-1 bg-slate-200/80 dark:bg-white/10 rounded-full overflow-hidden mt-1.5">
+                                <div class="h-full rounded-full bg-gradient-to-r ${b.gradient}" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
         }
 
         function renderHeatmap() {
             const container = document.getElementById('heatmapContainer');
             const summaryEl = document.getElementById('heatmapSummary');
-            const hoverEl = document.getElementById('heatmapHoverInfo');
+            const hoverInfoEl = document.getElementById('heatmapHoverInfo');
             if (!container) return;
 
-            // Đếm số đề theo từng ngày (YYYY-MM-DD)
             const countMap = {};
-            state.exams.forEach(e => {
-                if (e.date) countMap[e.date] = (countMap[e.date] || 0) + 1;
+            state.exams.forEach(ex => {
+                if (ex.date) countMap[ex.date] = (countMap[ex.date] || 0) + 1;
             });
 
-            // Tạo khung 53 tuần kết thúc vào Chủ nhật của tuần hiện tại
             const today = new Date();
-            today.setHours(0, 0, 0, 0);
             const todayStr = getLocalDateStr(today);
-            const dayOfWeek = today.getDay(); // 0=CN, 1=T2 ... 6=T7
-            const daysUntilSunday = dayOfWeek === 0 ? 0 : 7 - dayOfWeek;
-            const endDate = new Date(today);
-            endDate.setDate(today.getDate() + daysUntilSunday);
-
-            const totalWeeks = 53;
-            const startDate = new Date(endDate);
-            startDate.setDate(endDate.getDate() - (totalWeeks * 7 - 1));
-
-            let totalExamsInPeriod = 0;
-            let activeDaysInPeriod = 0;
-            const weeks = [];
-            const monthLabels = [];
-            let lastMonth = -1;
-
-            const cursor = new Date(startDate);
-            for (let w = 0; w < totalWeeks; w++) {
-                const weekDays = [];
-                let labelForWeek = '';
-                for (let d = 0; d < 7; d++) {
-                    const dateStr = getLocalDateStr(cursor);
-                    const isFuture = cursor > today;
-                    const count = isFuture ? 0 : (countMap[dateStr] || 0);
-
-                    if (!isFuture && count > 0) {
-                        totalExamsInPeriod += count;
-                        activeDaysInPeriod++;
-                    }
-
-                    // Ghi nhãn tháng khi gặp ngày đầu tháng (hoặc tuần đầu tiên)
-                    const m = cursor.getMonth();
-                    if (d === 0 && m !== lastMonth) {
-                        labelForWeek = `Thg ${m + 1}`;
-                        lastMonth = m;
-                    } else if (cursor.getDate() === 1 && m !== lastMonth) {
-                        labelForWeek = `Thg ${m + 1}`;
-                        lastMonth = m;
-                    }
-
-                    weekDays.push({ dateStr, count, isFuture, isToday: dateStr === todayStr });
-                    cursor.setDate(cursor.getDate() + 1);
-                }
-                monthLabels.push(labelForWeek);
-                weeks.push(weekDays);
+            const months = [];
+            for (let i = 11; i >= 0; i--) {
+                const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
+                months.push({ year: d.getFullYear(), month: d.getMonth() });
             }
 
-            if (summaryEl) {
-                summaryEl.textContent = `${totalExamsInPeriod} đề trong 12 tháng qua • ${activeDaysInPeriod} ngày chăm chỉ`;
-            }
+            let totalIn12Months = 0;
+            let activeDays = 0;
 
-            const getLevelClass = (count, isFuture) => {
-                if (isFuture) return 'bg-transparent border border-dashed border-slate-300/60 dark:border-white/10';
-                if (count === 0) return 'bg-slate-200/90 dark:bg-white/10';
+            const getCellColorClass = (count) => {
+                if (!count) return 'bg-slate-200/90 dark:bg-white/10';
                 if (count === 1) return 'bg-[#BAE6FD] dark:bg-[#0C4A6E]';
                 if (count === 2) return 'bg-[#38BDF8] dark:bg-[#0284C7]';
                 if (count === 3) return 'bg-[#2563EB] dark:bg-[#38BDF8]';
                 return 'bg-[#1D4ED8] dark:bg-[#7DD3FC]';
             };
 
-            const monthRowHtml = monthLabels.map(lbl =>
-                `<div class="w-[13px] text-[10px] leading-none text-paper-muted dark:text-charcoal-muted whitespace-nowrap">${lbl}</div>`
-            ).join('');
+            const monthsHtml = months.map(({ year, month }) => {
+                const firstDay = new Date(year, month, 1);
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                const startOffset = (firstDay.getDay() + 6) % 7; // Thứ 2 = 0 ... Chủ nhật = 6
 
-            const gridColsHtml = weeks.map(week => `
-                <div class="flex flex-col gap-[3px]">
-                    ${week.map(day => {
-                        const labelText = day.isFuture
-                            ? `${formatDateVN(day.dateStr)} — Chưa tới`
-                            : `${formatDateVN(day.dateStr)} — ${day.count} đề đã giải`;
-                        const todayRing = day.isToday ? 'ring-1 ring-ochre ring-offset-1 ring-offset-paper-card dark:ring-offset-charcoal-card' : '';
-                        return `<button type="button"
-                            data-info="${escapeHtml(labelText)}"
-                            title="${escapeHtml(labelText)}"
-                            class="heatmap-cell w-[13px] h-[13px] rounded-[3px] transition-transform hover:scale-125 focus:outline-none ${getLevelClass(day.count, day.isFuture)} ${todayRing}"></button>`;
-                    }).join('')}
-                </div>
-            `).join('');
+                const cells = [];
+                for (let b = 0; b < startOffset; b++) {
+                    cells.push('<span class="w-3 h-3 block"></span>');
+                }
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateObj = new Date(year, month, day);
+                    const dateStr = getLocalDateStr(dateObj);
+                    const isFuture = dateObj > today;
+                    const count = isFuture ? 0 : (countMap[dateStr] || 0);
+                    if (!isFuture && count > 0) {
+                        totalIn12Months += count;
+                        activeDays++;
+                    }
+                    const isToday = dateStr === todayStr;
+                    const colorClass = isFuture ? 'bg-slate-200/40 dark:bg-white/5 opacity-40' : getCellColorClass(count);
+                    const ringClass = isToday ? 'ring-2 ring-amber-500 ring-offset-1 ring-offset-transparent' : '';
+                    const label = isFuture
+                        ? `${formatDateVN(dateStr)} — Chưa tới`
+                        : `${formatDateVN(dateStr)}: ${count > 0 ? `${count} đề đã giải` : 'Chưa giải đề'}`;
 
-            container.innerHTML = `
-                <div class="flex items-start gap-2">
-                    <div class="flex flex-col gap-[3px] pt-[18px] text-[10px] text-paper-muted dark:text-charcoal-muted select-none pr-0.5">
-                        <span class="h-[13px] leading-[13px]">T2</span>
-                        <span class="h-[13px] leading-[13px] opacity-0">T3</span>
-                        <span class="h-[13px] leading-[13px]">T4</span>
-                        <span class="h-[13px] leading-[13px] opacity-0">T5</span>
-                        <span class="h-[13px] leading-[13px]">T6</span>
-                        <span class="h-[13px] leading-[13px] opacity-0">T7</span>
-                        <span class="h-[13px] leading-[13px]">CN</span>
+                    cells.push(`
+                        <button type="button"
+                            data-heatmap-label="${escapeHtml(label)}"
+                            title="${escapeHtml(label)}"
+                            class="heatmap-cell w-3 h-3 rounded-[3px] ${colorClass} ${ringClass} transition-transform hover:scale-125 focus:outline-none">
+                        </button>
+                    `);
+                }
+
+                return `
+                    <div class="flex flex-col gap-1.5">
+                        <span class="text-[10px] font-semibold text-paper-muted dark:text-charcoal-muted">Th${month + 1}</span>
+                        <div class="grid grid-rows-7 grid-flow-col gap-1">
+                            ${cells.join('')}
+                        </div>
                     </div>
-                    <div>
-                        <div class="flex gap-[3px] h-[15px] mb-[3px] select-none">${monthRowHtml}</div>
-                        <div class="flex gap-[3px]">${gridColsHtml}</div>
-                    </div>
-                </div>
-            `;
+                `;
+            }).join('');
+
+            container.innerHTML = `<div class="flex items-start gap-3">${monthsHtml}</div>`;
+            if (summaryEl) {
+                summaryEl.textContent = `${totalIn12Months} đề trong 12 tháng qua • ${activeDays} ngày luyện đề`;
+            }
 
             container.querySelectorAll('.heatmap-cell').forEach(cell => {
                 const showInfo = () => {
-                    if (hoverEl) hoverEl.textContent = cell.dataset.info;
+                    if (hoverInfoEl) hoverInfoEl.textContent = cell.getAttribute('data-heatmap-label') || '';
                 };
                 cell.addEventListener('mouseenter', showInfo);
+                cell.addEventListener('focus', showInfo);
                 cell.addEventListener('click', showInfo);
             });
         }
 
         function renderCharts() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#94A3B8' : '#475569';
+            const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.08)';
+
             const subjectCanvas = document.getElementById('subjectChart');
             const subjectEmpty = document.getElementById('subjectChartEmpty');
             const scoreCanvas = document.getElementById('scoreChart');
             const scoreEmpty = document.getElementById('scoreChartEmpty');
-            if (!subjectCanvas || !scoreCanvas || typeof Chart === 'undefined') return;
 
             if (state.charts.subject) {
                 state.charts.subject.destroy();
@@ -2125,161 +3255,117 @@
             }
 
             if (!state.exams.length) {
-                subjectCanvas.classList.add('hidden');
-                subjectEmpty.classList.remove('hidden');
-                scoreCanvas.classList.add('hidden');
-                scoreEmpty.classList.remove('hidden');
+                if (subjectCanvas) subjectCanvas.classList.add('hidden');
+                if (subjectEmpty) subjectEmpty.classList.remove('hidden');
+                if (scoreCanvas) scoreCanvas.classList.add('hidden');
+                if (scoreEmpty) scoreEmpty.classList.remove('hidden');
                 return;
             }
 
-            subjectCanvas.classList.remove('hidden');
-            subjectEmpty.classList.add('hidden');
-            scoreCanvas.classList.remove('hidden');
-            scoreEmpty.classList.add('hidden');
+            if (subjectCanvas) subjectCanvas.classList.remove('hidden');
+            if (subjectEmpty) subjectEmpty.classList.add('hidden');
+            if (scoreCanvas) scoreCanvas.classList.remove('hidden');
+            if (scoreEmpty) scoreEmpty.classList.add('hidden');
 
-            const isDark = document.documentElement.classList.contains('dark');
-            const textColor = isDark ? '#94A3B8' : '#475569';
-            const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.07)';
-            const lineColor = isDark ? '#38BDF8' : '#2563EB';
-            const fillColor = isDark ? 'rgba(56, 189, 248, 0.16)' : 'rgba(37, 99, 235, 0.12)';
-
-            // 1. Biểu đồ cột: Số lượng đề theo môn
-            const subjectCounts = {};
+            // 1. Biểu đồ số đề theo môn
+            const countsBySub = {};
             state.exams.forEach(e => {
-                subjectCounts[e.subject] = (subjectCounts[e.subject] || 0) + 1;
+                countsBySub[e.subject] = (countsBySub[e.subject] || 0) + 1;
             });
-            const sortedSubjects = Object.entries(subjectCounts).sort((a, b) => b[1] - a[1]);
-            const subLabels = sortedSubjects.map(([sub]) => sub);
-            const subValues = sortedSubjects.map(([, count]) => count);
-            const subColors = sortedSubjects.map(([sub]) => getSubjectMeta(sub).color);
+            const subLabels = Object.keys(countsBySub);
+            const subValues = subLabels.map(k => countsBySub[k]);
+            const subColors = subLabels.map(k => getSubjectMeta(k).color);
 
-            state.charts.subject = new Chart(subjectCanvas.getContext('2d'), {
-                type: 'bar',
-                data: {
-                    labels: subLabels,
-                    datasets: [{
-                        label: 'Số đề',
-                        data: subValues,
-                        backgroundColor: subColors,
-                        borderRadius: 6,
-                        maxBarThickness: 36
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: ctx => ` ${ctx.parsed.y} đề`
-                            }
-                        }
+            if (subjectCanvas && typeof Chart !== 'undefined') {
+                state.charts.subject = new Chart(subjectCanvas, {
+                    type: 'bar',
+                    data: {
+                        labels: subLabels,
+                        datasets: [{
+                            label: 'Số đề',
+                            data: subValues,
+                            backgroundColor: subColors,
+                            borderRadius: 8,
+                            maxBarThickness: 36
+                        }]
                     },
-                    scales: {
-                        x: {
-                            grid: { display: false },
-                            ticks: { color: textColor, font: { size: 11 } }
-                        },
-                        y: {
-                            beginAtZero: true,
-                            grid: { color: gridColor },
-                            ticks: {
-                                color: textColor,
-                                stepSize: 1,
-                                precision: 0,
-                                font: { size: 11 }
-                            }
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { ticks: { color: textColor, font: { size: 11 } }, grid: { display: false } },
+                            y: { beginAtZero: true, ticks: { stepSize: 1, color: textColor, font: { size: 11 } }, grid: { color: gridColor } }
                         }
                     }
-                }
-            });
+                });
+            }
 
-            // 2. Biểu đồ đường: Xu hướng điểm số (10 đề gần nhất)
-            const recentExams = [...state.exams]
-                .sort((a, b) => (a.date + a.createdAt).localeCompare(b.date + b.createdAt))
+            // 2. Biểu đồ xu hướng điểm số 10 đề gần nhất
+            const recent = [...state.exams]
+                .filter(e => e.score !== null && e.score !== '' && !isNaN(Number(e.score)))
+                .sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.createdAt || '').localeCompare(b.createdAt || ''))
                 .slice(-10);
 
-            state.charts.score = new Chart(scoreCanvas.getContext('2d'), {
-                type: 'line',
-                data: {
-                    labels: recentExams.map(e => formatDateVN(e.date).slice(0, 5)),
-                    datasets: [{
-                        label: 'Điểm số',
-                        data: recentExams.map(e => Number(e.score)),
-                        borderColor: lineColor,
-                        backgroundColor: fillColor,
-                        pointBackgroundColor: '#C26D1F',
-                        pointBorderColor: isDark ? '#242320' : '#FFFFFF',
-                        pointBorderWidth: 2,
-                        pointRadius: 4,
-                        pointHoverRadius: 6,
-                        borderWidth: 2,
-                        tension: 0.3,
-                        fill: true
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                title: items => {
-                                    const ex = recentExams[items[0].dataIndex];
-                                    return ex ? `${ex.title} (${formatDateVN(ex.date)})` : '';
-                                },
-                                label: ctx => ` Điểm: ${ctx.parsed.y} / 10`
-                            }
-                        }
+            if (scoreCanvas && typeof Chart !== 'undefined' && recent.length) {
+                state.charts.score = new Chart(scoreCanvas, {
+                    type: 'line',
+                    data: {
+                        labels: recent.map(e => formatDateVN(e.date).slice(0, 5)),
+                        datasets: [{
+                            label: 'Điểm số',
+                            data: recent.map(e => Number(e.score)),
+                            borderColor: isDark ? '#38BDF8' : '#2563EB',
+                            backgroundColor: isDark ? 'rgba(56, 189, 248, 0.16)' : 'rgba(37, 99, 235, 0.12)',
+                            borderWidth: 2.5,
+                            tension: 0.35,
+                            fill: true,
+                            pointRadius: 4,
+                            pointHoverRadius: 6,
+                            pointBackgroundColor: isDark ? '#7DD3FC' : '#2563EB'
+                        }]
                     },
-                    scales: {
-                        x: {
-                            grid: { display: false },
-                            ticks: { color: textColor, font: { size: 11 } }
-                        },
-                        y: {
-                            min: 0,
-                            max: 10,
-                            grid: { color: gridColor },
-                            ticks: { color: textColor, stepSize: 2, font: { size: 11 } }
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { ticks: { color: textColor, font: { size: 11 } }, grid: { display: false } },
+                            y: { min: 0, max: 10, ticks: { stepSize: 2, color: textColor, font: { size: 11 } }, grid: { color: gridColor } }
                         }
                     }
-                }
-            });
-        }
-
-        function renderAll() {
-            renderDashboard();
-            renderHeatmap();
-            renderCharts();
-            renderSubjectFilters();
-            renderExamGrid();
-            lucide.createIcons();
+                });
+            }
         }
 
         function renderSubjectFilters() {
             const bar = document.getElementById('subjectFilterBar');
-            const counts = { ALL: state.exams.length };
-            state.exams.forEach(e => { counts[e.subject] = (counts[e.subject] || 0) + 1; });
+            if (!bar) return;
 
-            const items = [{ id: 'ALL', name: 'Tất cả' }, ...SUBJECTS];
+            const counts = {};
+            state.exams.forEach(e => {
+                counts[e.subject] = (counts[e.subject] || 0) + 1;
+            });
+
+            const items = [
+                { id: 'ALL', name: 'Tất cả', count: state.exams.length },
+                ...SUBJECTS.map(s => ({ id: s.id, name: s.name, count: counts[s.id] || 0 }))
+            ];
+
             bar.innerHTML = items.map(item => {
-                const active = state.filterSubject === item.id;
-                const c = counts[item.id] || 0;
+                const isActive = state.filterSubject === item.id;
                 return `
-                    <button type="button" data-subject="${item.id}"
-                        class="subject-pill btn-glass-pill ${active ? 'is-active' : ''} shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium">
-                        <span>${item.name}</span>
-                        <span class="text-[11px] opacity-75">${c}</span>
+                    <button type="button" data-filter-subject="${escapeHtml(item.id)}"
+                        class="btn-glass-pill ${isActive ? 'is-active' : ''} shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium">
+                        <span>${escapeHtml(item.name)}</span>
+                        ${item.count > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] ${isActive ? 'bg-white/25 text-white' : 'bg-slate-500/15'}">${item.count}</span>` : ''}
                     </button>
                 `;
             }).join('');
 
-            bar.querySelectorAll('.subject-pill').forEach(btn => {
+            bar.querySelectorAll('[data-filter-subject]').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    state.filterSubject = btn.dataset.subject;
+                    state.filterSubject = btn.getAttribute('data-filter-subject');
                     renderSubjectFilters();
                     renderExamGrid();
                     lucide.createIcons();
@@ -2289,85 +3375,90 @@
 
         function renderExamGrid() {
             const grid = document.getElementById('examGrid');
-            const empty = document.getElementById('emptyState');
+            const emptyState = document.getElementById('emptyState');
+            const emptyTitle = document.getElementById('emptyStateTitle');
+            const emptyDesc = document.getElementById('emptyStateDesc');
+            const emptyActions = document.getElementById('emptyStateActions');
+            if (!grid || !emptyState) return;
 
-            const q = state.searchQuery.trim().toLowerCase();
-            let list = state.exams.filter(e => {
-                const okSub = state.filterSubject === 'ALL' || e.subject === state.filterSubject;
-                const okQ = !q || e.title.toLowerCase().includes(q) || (e.notes || '').toLowerCase().includes(q);
-                return okSub && okQ;
+            const q = (state.searchQuery || '').trim().toLowerCase();
+            let list = state.exams.filter(ex => {
+                if (state.filterSubject !== 'ALL' && ex.subject !== state.filterSubject) return false;
+                if (q) {
+                    const hay = `${ex.title || ''} ${ex.subject || ''} ${ex.notes || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
             });
 
-            list.sort((a, b) => {
-                if (state.sortBy === 'newest') return (b.date + b.createdAt).localeCompare(a.date + a.createdAt);
-                if (state.sortBy === 'score_desc') return Number(b.score) - Number(a.score);
-                if (state.sortBy === 'score_asc') return Number(a.score) - Number(b.score);
-                return 0;
-            });
+            if (state.sortBy === 'score_desc') {
+                list.sort((a, b) => (a.score === null || a.score === '' ? -1 : Number(a.score)) < (b.score === null || b.score === '' ? -1 : Number(b.score)) ? 1 : -1);
+            } else if (state.sortBy === 'score_asc') {
+                list.sort((a, b) => (a.score === null || a.score === '' ? 99 : Number(a.score)) - (b.score === null || b.score === '' ? 99 : Number(b.score)));
+            } else {
+                list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || ''));
+            }
 
             if (!list.length) {
                 grid.innerHTML = '';
-                empty.classList.remove('hidden');
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
                 if (state.exams.length > 0) {
-                    document.getElementById('emptyStateTitle').textContent = 'Không tìm thấy đề phù hợp';
-                    document.getElementById('emptyStateDesc').textContent = 'Thử đổi từ khóa tìm kiếm hoặc chọn lại môn học.';
-                    document.getElementById('emptyStateActions').classList.add('hidden');
+                    emptyTitle.textContent = 'Không tìm thấy đề thi phù hợp';
+                    emptyDesc.textContent = 'Thử đổi từ khóa tìm kiếm hoặc chọn lại bộ lọc môn học nhé.';
+                    emptyActions.classList.add('hidden');
                 } else {
-                    document.getElementById('emptyStateTitle').textContent = 'Chưa có đề thi nào trong sổ tay';
-                    document.getElementById('emptyStateDesc').textContent = 'Tải lên file PDF đề THPT bạn vừa giải xong để lưu trữ lâu dài, ghi chú lỗi sai và theo dõi sự tiến bộ mỗi ngày.';
-                    document.getElementById('emptyStateActions').classList.remove('hidden');
+                    emptyTitle.textContent = 'Chưa có đề thi nào trong sổ tay';
+                    emptyDesc.textContent = 'Tải lên file PDF đề THPT bạn vừa giải xong để lưu trữ lâu dài, ghi chú lỗi sai và theo dõi sự tiến bộ mỗi ngày.';
+                    emptyActions.classList.remove('hidden');
                 }
                 return;
             }
 
-            empty.classList.add('hidden');
+            emptyState.classList.add('hidden');
+            grid.classList.remove('hidden');
+
             grid.innerHTML = list.map(exam => {
                 const sub = getSubjectMeta(exam.subject);
-                const scoreText = Number(exam.score).toFixed(2).replace(/\.00$/, '');
+                const hasScore = exam.score !== null && exam.score !== '' && !isNaN(Number(exam.score));
+                const scoreText = hasScore ? Number(exam.score).toFixed(2).replace(/\.00$/, '') : '--';
                 return `
-                    <article onclick="openPreviewModal('${exam.id}')"
-                        class="cursor-pointer group rounded-2xl glass-panel study-card-hover p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold ${sub.pill}">
-                                    ${sub.name}
-                                </span>
-                                <span class="font-serif text-base font-bold text-blue-600 dark:text-sky-400">
-                                    ${scoreText} đ
-                                </span>
+                    <article class="rounded-2xl glass-panel study-card-hover p-5 flex flex-col justify-between gap-4">
+                        <div class="space-y-3 cursor-pointer" onclick="openPreviewModal('${exam.id}')">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${sub.pill}">${escapeHtml(sub.name)}</span>
+                                    ${exam.driveFileId ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"><i data-lucide="hard-drive" class="w-3 h-3"></i>Drive</span>` : ''}
+                                </div>
+                                <span class="font-serif text-xl font-bold text-blue-600 dark:text-sky-400 tabular-nums">${scoreText}<span class="text-xs font-sans font-normal text-paper-muted dark:text-charcoal-muted">/10</span></span>
                             </div>
 
-                            <h3 class="font-serif text-base font-bold text-paper-ink dark:text-charcoal-ink line-clamp-2 leading-snug group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors">
-                                ${escapeHtml(exam.title)}
-                            </h3>
-
-                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-paper-muted dark:text-charcoal-muted mt-2.5 mb-3">
-                                <span>${formatDateVN(exam.date)}</span>
-                                ${exam.duration ? `<span>• ${exam.duration} phút</span>` : ''}
-                                <span>• ${formatFileSize(exam.fileSize)}</span>
-                                ${exam.driveFileId ? `<span class="inline-flex items-center gap-1 text-blue-600 dark:text-sky-400 font-medium">• <i data-lucide="hard-drive" class="w-3 h-3"></i> Drive</span>` : ''}
+                            <div>
+                                <h3 class="font-serif text-base font-bold text-paper-ink dark:text-charcoal-ink line-clamp-2 leading-snug">
+                                    ${escapeHtml(exam.title)}
+                                </h3>
+                                <div class="flex items-center gap-3 mt-2 text-xs text-paper-muted dark:text-charcoal-muted">
+                                    <span class="inline-flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i>${formatDateVN(exam.date)}</span>
+                                    ${exam.duration ? `<span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i>${exam.duration}p</span>` : ''}
+                                </div>
                             </div>
 
-                            ${exam.notes ? `
-                                <p class="text-xs text-paper-muted dark:text-charcoal-muted bg-white/50 dark:bg-white/5 rounded-lg p-2.5 line-clamp-2 mb-4 border border-white/60 dark:border-white/10">
-                                    ${escapeHtml(exam.notes)}
-                                </p>
-                            ` : '<div class="mb-4"></div>'}
+                            ${exam.notes ? `<p class="text-xs text-paper-muted dark:text-charcoal-muted line-clamp-2 bg-white/45 dark:bg-white/5 rounded-xl p-2.5 border border-white/60 dark:border-white/10">${escapeHtml(exam.notes)}</p>` : ''}
                         </div>
 
-                        <div class="flex items-center justify-between pt-3 border-t border-slate-200/70 dark:border-white/10" onclick="event.stopPropagation()">
+                        <div class="pt-3 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2">
                             <button type="button" onclick="openPreviewModal('${exam.id}')"
-                                class="btn-glass-mini inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-sky-400">
+                                class="btn-glass-primary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium">
                                 <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-                                <span>Đọc file PDF</span>
+                                <span>Xem PDF</span>
                             </button>
                             <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="openEditModal('${exam.id}')" title="Chỉnh sửa"
-                                    class="btn-glass-mini !p-1.5 !rounded-lg text-paper-muted hover:text-paper-ink dark:hover:text-charcoal-ink">
+                                <button type="button" onclick="openEditModal('${exam.id}')" aria-label="Sửa đề"
+                                    class="btn-glass p-2 rounded-xl text-paper-muted hover:text-blue-600 dark:hover:text-sky-400">
                                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                                 </button>
-                                <button type="button" onclick="askDeleteExam('${exam.id}')" title="Xóa đề"
-                                    class="btn-glass-mini !p-1.5 !rounded-lg text-paper-muted hover:text-red-600 dark:hover:text-red-400">
+                                <button type="button" onclick="askDeleteExam('${exam.id}')" aria-label="Xóa đề"
+                                    class="btn-glass-danger p-2 rounded-xl">
                                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                                 </button>
                             </div>
@@ -2377,17 +3468,28 @@
             }).join('');
         }
 
-        /**
-         * 7. QUẢN LÝ MODAL (THÊM/SỬA, XEM PDF, MỤC TIÊU, XÁC NHẬN)
-         */
+        function renderAll() {
+            renderDashboard();
+            renderUniGoal();
+            renderBadges();
+            renderHeatmap();
+            renderCharts();
+            renderSubjectFilters();
+            renderExamGrid();
+            lucide.createIcons();
+        }
+
         function showModal(id) {
             const el = document.getElementById(id);
+            if (!el) return;
             el.classList.remove('hidden');
             el.classList.add('flex');
             lucide.createIcons();
         }
+
         function hideModal(id) {
             const el = document.getElementById(id);
+            if (!el) return;
             el.classList.add('hidden');
             el.classList.remove('flex');
         }
@@ -2436,37 +3538,38 @@
             document.getElementById('pdfRequiredStar').classList.add('hidden');
             document.getElementById('examTitleInput').value = exam.title;
             document.getElementById('examSubjectInput').value = exam.subject;
-            document.getElementById('examScoreInput').value = exam.score;
+            document.getElementById('examScoreInput').value = (exam.score !== null && exam.score !== undefined) ? exam.score : '';
             document.getElementById('examDateInput').value = exam.date;
             document.getElementById('examDurationInput').value = exam.duration || '';
             document.getElementById('examNotesInput').value = exam.notes || '';
-
             document.getElementById('dropZonePlaceholder').classList.add('hidden');
             document.getElementById('dropZoneSelected').classList.remove('hidden');
             document.getElementById('selectedFileName').textContent = exam.fileName || 'de-thi.pdf';
-            document.getElementById('selectedFileSize').textContent = `${formatFileSize(exam.fileSize)} (Giữ nguyên hoặc bấm X để đổi file)`;
+            document.getElementById('selectedFileSize').textContent = `${formatFileSize(exam.fileSize)} (Giữ nguyên nếu không thay file mới)`;
             showModal('examModal');
         };
 
-        window.openPreviewModal = function(id) {
+        window.openPreviewModal = async function(id) {
             const exam = state.exams.find(e => e.id === id);
             if (!exam) return;
             state.previewExamId = id;
-            if (state.previewBlobUrl) URL.revokeObjectURL(state.previewBlobUrl);
-            state.previewBlobUrl = URL.createObjectURL(exam.pdfBlob);
+            if (state.previewBlobUrl) {
+                URL.revokeObjectURL(state.previewBlobUrl);
+                state.previewBlobUrl = null;
+            }
 
             const sub = getSubjectMeta(exam.subject);
             const badge = document.getElementById('previewSubjectBadge');
             badge.className = `px-2.5 py-0.5 rounded-md text-xs font-semibold shrink-0 ${sub.pill}`;
             badge.textContent = sub.name;
 
+            const hasScore = exam.score !== null && exam.score !== '' && !isNaN(Number(exam.score));
             document.getElementById('previewTitle').textContent = exam.title;
-            document.getElementById('previewScore').textContent = `${Number(exam.score).toFixed(2).replace(/\.00$/, '')} / 10`;
+            document.getElementById('previewScore').textContent = hasScore ? `${Number(exam.score).toFixed(2).replace(/\.00$/, '')} / 10` : 'Chưa chấm';
             document.getElementById('previewDuration').textContent = exam.duration ? `${exam.duration} phút` : 'Chưa ghi';
             document.getElementById('previewDate').textContent = formatDateVN(exam.date);
             document.getElementById('previewFileSize').textContent = formatFileSize(exam.fileSize);
             document.getElementById('previewNotesTextarea').value = exam.notes || '';
-            document.getElementById('pdfViewerFrame').src = state.previewBlobUrl;
 
             const driveBtn = document.getElementById('previewDriveBtn');
             if (exam.driveUrl) {
@@ -2476,7 +3579,39 @@
                 driveBtn.classList.add('hidden');
             }
 
+            const iframe = document.getElementById('pdfViewerFrame');
+            const loadingOverlay = document.getElementById('pdfLoadingOverlay');
+            iframe.src = 'about:blank';
             showModal('previewModal');
+
+            if (exam.pdfBlob) {
+                if (loadingOverlay) loadingOverlay.classList.add('hidden');
+                state.previewBlobUrl = URL.createObjectURL(exam.pdfBlob);
+                iframe.src = state.previewBlobUrl;
+            } else if (exam.driveFileId && isDriveConnected()) {
+                if (loadingOverlay) loadingOverlay.classList.remove('hidden');
+                try {
+                    const blob = await driveDownloadPdf(exam.driveFileId);
+                    exam.pdfBlob = blob;
+                    exam.fileSize = blob.size || exam.fileSize;
+                    await dbAPI.put(exam);
+                    if (state.previewExamId === id) {
+                        state.previewBlobUrl = URL.createObjectURL(blob);
+                        iframe.src = state.previewBlobUrl;
+                        document.getElementById('previewFileSize').textContent = formatFileSize(exam.fileSize);
+                    }
+                } catch (err) {
+                    console.error(err);
+                    // Dự phòng: mở khung xem trực tiếp của Google Drive nếu file lớn hoặc chưa cập nhật script
+                    if (state.previewExamId === id) {
+                        iframe.src = `https://drive.google.com/file/d/${exam.driveFileId}/preview`;
+                    }
+                } finally {
+                    if (loadingOverlay) loadingOverlay.classList.add('hidden');
+                }
+            } else if (exam.driveFileId) {
+                iframe.src = `https://drive.google.com/file/d/${exam.driveFileId}/preview`;
+            }
         };
 
         function closePreviewModal() {
@@ -2509,6 +3644,9 @@
                 }
                 await dbAPI.delete(id);
                 state.exams = state.exams.filter(e => e.id !== id);
+                if (isDriveConnected()) {
+                    try { await driveSaveMetadata(); } catch (_) {}
+                }
                 renderAll();
                 showToast(driveDeleted ? 'Đã xóa đề trên web và trên Google Drive.' : 'Đã xóa đề thi.');
             };
@@ -2527,7 +3665,10 @@
             document.getElementById('examSubjectInput').innerHTML =
                 SUBJECTS.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
 
-            // Daily quote + đếm ngược ngày thi THPT cập nhật mỗi giây
+            // Populate university exam blocks
+            document.getElementById('uniBlockSelect').innerHTML =
+                Object.entries(EXAM_BLOCKS).map(([code, meta]) => `<option value="${code}">${meta.name}</option>`).join('');
+
             updateDailyQuoteUI();
             updateCountdownUI();
             setInterval(() => {
@@ -2545,12 +3686,18 @@
             updateDriveButtonUI();
             renderAll();
 
+            // Tự động đồng bộ 2 chiều từ Google Drive khi mở trang web nếu đã kết nối
+            if (isDriveConnected()) {
+                syncWithGoogleDrive({ silent: true });
+            }
+
             // Mở hộp thoại điền link Google Drive ngay lần đầu mở trang web nếu chưa kết nối
             if (!isDriveConnected() && !localStorage.getItem('khode_drive_prompted')) {
                 openDriveModal();
             }
 
             // Event Listeners - Google Drive Modal
+            document.getElementById('syncDriveBtn').addEventListener('click', () => syncWithGoogleDrive({ silent: false }));
             document.getElementById('openDriveModalBtn').addEventListener('click', openDriveModal);
             document.getElementById('closeDriveModalBtn').addEventListener('click', () => {
                 localStorage.setItem('khode_drive_prompted', '1');
@@ -2582,6 +3729,34 @@
                 updateDriveButtonUI();
                 hideModal('driveModal');
                 showToast('Đã ngắt kết nối Google Drive.');
+            });
+            document.getElementById('driveForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const folderUrl = document.getElementById('driveFolderInput').value.trim();
+                const scriptUrl = document.getElementById('driveScriptInput').value.trim();
+                const folderId = extractDriveFolderId(folderUrl);
+
+                if (!folderId) {
+                    showToast('Vui lòng nhập link thư mục Google Drive hợp lệ.', 'error');
+                    return;
+                }
+                if (!scriptUrl || !scriptUrl.startsWith('https://script.google.com/')) {
+                    showToast('Vui lòng nhập đúng URL Web App của Google Apps Script.', 'error');
+                    return;
+                }
+
+                state.driveFolderUrl = folderUrl;
+                state.driveFolderId = folderId;
+                state.driveScriptUrl = scriptUrl;
+                localStorage.setItem('khode_drive_folder_url', folderUrl);
+                localStorage.setItem('khode_drive_folder_id', folderId);
+                localStorage.setItem('khode_drive_script_url', scriptUrl);
+                localStorage.setItem('khode_drive_prompted', '1');
+
+                updateDriveButtonUI();
+                hideModal('driveModal');
+                showToast('Đã kết nối Google Drive thành công! Đang đồng bộ...');
+                syncWithGoogleDrive({ silent: false });
             });
             document.getElementById('driveForm').addEventListener('submit', (e) => {
                 e.preventDefault();
@@ -2684,16 +3859,23 @@
                         pdfBlob: state.selectedFile ? state.selectedFile : existing.pdfBlob,
                         driveFileId,
                         driveUrl,
-                        createdAt: isEdit ? existing.createdAt : new Date().toISOString()
+                        createdAt: isEdit ? existing.createdAt : new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
                     };
 
                     await dbAPI.put(obj);
                     if (isEdit) {
                         const idx = state.exams.findIndex(x => x.id === obj.id);
                         state.exams[idx] = obj;
+                        if (isDriveConnected()) {
+                            try { await driveSaveMetadata(); } catch (_) {}
+                        }
                         showToast(uploadedToDrive ? 'Đã cập nhật đề và đồng bộ lên Google Drive.' : 'Đã cập nhật đề thi.');
                     } else {
                         state.exams.push(obj);
+                        if (isDriveConnected()) {
+                            try { await driveSaveMetadata(); } catch (_) {}
+                        }
                         showToast(uploadedToDrive ? 'Đã lưu đề mới lên Google Drive!' : 'Đã lưu đề mới vào sổ tay.');
                         launchPaperConfetti();
                     }
@@ -2711,21 +3893,31 @@
             // Preview Modal
             document.getElementById('closePreviewModalBtn').addEventListener('click', closePreviewModal);
             document.getElementById('previewOpenTabBtn').addEventListener('click', () => {
+                const exam = state.exams.find(e => e.id === state.previewExamId);
                 if (state.previewBlobUrl) window.open(state.previewBlobUrl, '_blank');
+                else if (exam && exam.driveUrl) window.open(exam.driveUrl, '_blank');
             });
             document.getElementById('previewDownloadBtn').addEventListener('click', () => {
                 const exam = state.exams.find(e => e.id === state.previewExamId);
-                if (!exam || !state.previewBlobUrl) return;
-                const a = document.createElement('a');
-                a.href = state.previewBlobUrl;
-                a.download = exam.fileName || `${exam.title}.pdf`;
-                a.click();
+                if (!exam) return;
+                if (state.previewBlobUrl) {
+                    const a = document.createElement('a');
+                    a.href = state.previewBlobUrl;
+                    a.download = exam.fileName || `${exam.title}.pdf`;
+                    a.click();
+                } else if (exam.driveUrl) {
+                    window.open(exam.driveUrl, '_blank');
+                }
             });
             document.getElementById('saveQuickNoteBtn').addEventListener('click', async () => {
                 const exam = state.exams.find(e => e.id === state.previewExamId);
                 if (!exam) return;
                 exam.notes = document.getElementById('previewNotesTextarea').value.trim();
+                exam.updatedAt = new Date().toISOString();
                 await dbAPI.put(exam);
+                if (isDriveConnected()) {
+                    try { await driveSaveMetadata(); } catch (_) {}
+                }
                 renderExamGrid();
                 lucide.createIcons();
                 showToast('Đã lưu ghi chú.');
@@ -2748,6 +3940,62 @@
                     showToast(`Đã cập nhật mục tiêu: ${val} đề.`);
                 }
             });
+
+            // University Goal Modal
+            document.getElementById('editUniGoalBtn').addEventListener('click', () => {
+                document.getElementById('uniSchoolInput').value = state.uniSchool;
+                document.getElementById('uniBlockSelect').value = state.uniBlock;
+                document.getElementById('uniTargetScoreInput').value = state.uniTargetScore;
+                showModal('uniModal');
+            });
+            document.getElementById('closeUniModalBtn').addEventListener('click', () => hideModal('uniModal'));
+            document.getElementById('cancelUniModalBtn').addEventListener('click', () => hideModal('uniModal'));
+            document.getElementById('uniForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const schoolVal = document.getElementById('uniSchoolInput').value.trim();
+                const blockVal = document.getElementById('uniBlockSelect').value;
+                const scoreVal = parseFloat(document.getElementById('uniTargetScoreInput').value);
+                if (schoolVal && EXAM_BLOCKS[blockVal] && !isNaN(scoreVal) && scoreVal >= 1 && scoreVal <= 30) {
+                    state.uniSchool = schoolVal;
+                    state.uniBlock = blockVal;
+                    state.uniTargetScore = scoreVal;
+                    localStorage.setItem('khode_uni_school', schoolVal);
+                    localStorage.setItem('khode_uni_block', blockVal);
+                    localStorage.setItem('khode_uni_target', String(scoreVal));
+                    hideModal('uniModal');
+                    renderUniGoal();
+                    renderBadges();
+                    lucide.createIcons();
+                    showToast(`Đã lưu mục tiêu ${schoolVal} (${scoreVal} điểm).`);
+                }
+            });
+
+            // Badge Detail Modal
+            document.getElementById('closeBadgeModalBtn').addEventListener('click', () => hideModal('badgeModal'));
+            document.getElementById('badgeModal').addEventListener('click', (e) => {
+                if (e.target.id === 'badgeModal') hideModal('badgeModal');
+            });
+
+            // Streak 9:16 Story Share Modal
+            document.getElementById('openStreakCardBtn').addEventListener('click', openStreakShareModal);
+            document.getElementById('closeStreakModalBtn').addEventListener('click', () => hideModal('streakShareModal'));
+            document.getElementById('streakShareModal').addEventListener('click', (e) => {
+                if (e.target.id === 'streakShareModal') hideModal('streakShareModal');
+            });
+            document.getElementById('streakNameInput').addEventListener('input', (e) => {
+                state.userName = e.target.value;
+                localStorage.setItem('khode_user_name', state.userName);
+                renderStreakStoryCanvas();
+            });
+            document.querySelectorAll('.streak-theme-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.streakTheme = btn.getAttribute('data-streak-theme');
+                    localStorage.setItem('khode_streak_theme', state.streakTheme);
+                    updateStreakThemeButtonsUI();
+                    renderStreakStoryCanvas();
+                });
+            });
+            document.getElementById('downloadStreakImgBtn').addEventListener('click', downloadStreakImage);
 
             // Exam Target Date Modal (Đếm ngược ngày thi THPT)
             document.getElementById('editExamDateBtn').addEventListener('click', () => {
@@ -2837,6 +4085,9 @@
                     }
                     await dbAPI.clear();
                     state.exams = [];
+                    if (isDriveConnected()) {
+                        try { await driveSaveMetadata(); } catch (_) {}
+                    }
                     renderAll();
                     showToast('Đã xóa toàn bộ dữ liệu.');
                 };
