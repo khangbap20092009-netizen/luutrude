@@ -1145,10 +1145,20 @@
             <form id="driveForm" class="space-y-3">
                 <div>
                     <label class="block text-xs font-semibold text-paper-muted dark:text-charcoal-muted mb-1">
-                        Đường dẫn Google Apps Script Web App (URL kết thúc bằng /exec)
+                        Đường dẫn Google Apps Script Web App (URL kết thúc bằng /exec) *
                     </label>
                     <input id="driveUrlInput" type="url" required placeholder="https://script.google.com/macros/s/.../exec"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-blue-500">
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-paper-muted dark:text-charcoal-muted mb-1">
+                        Link hoặc ID thư mục Google Drive (Tùy chọn)
+                    </label>
+                    <input id="driveFolderInput" type="text" placeholder="Dán link https://drive.google.com/drive/folders/... hoặc ID thư mục"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-500">
+                    <p class="text-[11px] text-paper-muted dark:text-charcoal-muted mt-1">
+                        Dán nguyên link thư mục Drive chứa đề của bạn (để trống sẽ tự dùng thư mục <code>KhoDeTHPT_Sync</code>).
+                    </p>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <button id="disconnectDriveBtn" type="button" class="btn-glass-danger hidden px-3.5 py-2 rounded-xl text-xs font-semibold">
@@ -1171,9 +1181,9 @@
                     </button>
                 </div>
                 <ol class="text-xs text-paper-muted dark:text-charcoal-muted space-y-1 list-decimal list-inside">
-                    <li>Vào <b>script.google.com</b> → Dự án mới → Dán toàn bộ đoạn mã dưới đây (nhớ thay <code>FOLDER_ID</code> nếu muốn chỉ định thư mục riêng).</li>
-                    <li>Bấm <b>Triển khai (Deploy) → Tùy chọn triển khai mới → Ứng dụng web</b>.</li>
-                    <li>Chọn Thực thi dưới tên: <b>Tôi</b>, Quyền truy cập: <b>Bất kỳ ai</b> → Bấm Triển khai và dán link <code>/exec</code> vào ô trên.</li>
+                    <li>Vào <b>script.google.com</b> → Mở dự án Apps Script của bạn → Dán đè toàn bộ đoạn mã dưới đây.</li>
+                    <li>Bấm <b>Triển khai (Deploy) → Tùy chọn triển khai mới</b> (hoặc <b>Quản lý triển khai → Sửa → Phiên bản mới</b>) → Ứng dụng web.</li>
+                    <li>Chọn Thực thi dưới tên: <b>Tôi</b>, Quyền truy cập: <b>Bất kỳ ai</b> → Dán link <code>/exec</code> và <b>link thư mục Drive</b> vào 2 ô trên rồi bấm <b>Lưu & Đồng bộ</b>.</li>
                 </ol>
                 <textarea id="appsScriptCodeArea" readonly rows="7"
                     class="w-full p-2.5 rounded-lg bg-slate-900 text-sky-200 font-mono text-[11px] leading-relaxed border border-slate-700 focus:outline-none"></textarea>
@@ -1245,17 +1255,20 @@
             '“Mỗi đề thi bạn hoàn thành hôm nay là một viên gạch vững chắc xây nên cánh cửa đại học mơ ước.”',
             '“Không cần học 12 tiếng một ngày — chỉ cần học tập trung, hiểu sâu từng lỗi sai và giữ nhịp mỗi ngày.”',
             '“Điểm số hôm nay chưa cao không nói lên tương lai; cách bạn sửa câu sai sau mỗi đề mới quyết định tất cả.”',
-            '“Bình tĩnh, chắc chắn ở câu dễ, kiên trì với câu vận dụng cao — đó là bí quyết của mọi sĩ tử điểm 9+.”',
-            '“Hôm nay cố thêm 1 đề, ngày mai bước vào phòng thi thêm mười phần tự tin.”',
-            '“Kỷ luật nhỏ mỗi ngày tạo ra kết quả phi thường vào tháng Sáu.”',
-            '“Áp lực là dấu hiệu bạn đang tiến gần hơn tới phiên bản giỏi hơn của chính mình.”'
+            '“Sự kiên trì âm thầm hôm nay sẽ biến thành niềm tự hào rực rỡ trong ngày nhận giấy báo trúng tuyển.”',
+            '“Mỗi ngày tiến bộ thêm 1% — đến ngày thi bạn sẽ bất ngờ trước phiên bản mạnh mẽ hơn của chính mình.”'
         ];
 
-        const APPS_SCRIPT_TEMPLATE = `// Google Apps Script đồng bộ 2 chiều cho Kho Đề THPT
+        const APPS_SCRIPT_TEMPLATE = `// Google Apps Script đồng bộ 2 chiều cho Kho Đề THPT (hỗ trợ chọn thư mục riêng)
+const DEFAULT_FOLDER_ID = ''; // Tùy chọn: có thể dán sẵn ID thư mục hoặc nhập trực tiếp trên web
 const FOLDER_NAME = 'KhoDeTHPT_Sync';
 const META_FILE_NAME = 'khode_metadata.json';
 
-function getOrCreateFolder_() {
+function getOrCreateFolder_(folderId) {
+  const targetId = String(folderId || DEFAULT_FOLDER_ID || '').trim();
+  if (targetId) {
+    return DriveApp.getFolderById(targetId);
+  }
   const it = DriveApp.getFoldersByName(FOLDER_NAME);
   return it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER_NAME);
 }
@@ -1280,13 +1293,14 @@ function jsonOut_(obj) {
 
 function doGet(e) {
   try {
-    const folder = getOrCreateFolder_();
-    const action = (e && e.parameter && e.parameter.action) || 'list';
-    if (action === 'download' && e.parameter.fileId) {
-      const file = DriveApp.getFileById(e.parameter.fileId);
+    const params = (e && e.parameter) || {};
+    const action = params.action || 'list';
+    if (action === 'download' && params.fileId) {
+      const file = DriveApp.getFileById(params.fileId);
       const b64 = Utilities.base64Encode(file.getBlob().getBytes());
       return jsonOut_({ ok: true, fileName: file.getName(), mimeType: file.getMimeType(), base64: b64 });
     }
+    const folder = getOrCreateFolder_(params.folderId);
     const meta = readMeta_(folder);
     const files = [];
     const it = folder.getFiles();
@@ -1303,7 +1317,7 @@ function doGet(e) {
         });
       }
     }
-    return jsonOut_({ ok: true, files: files, meta: meta });
+    return jsonOut_({ ok: true, folderName: folder.getName(), files: files, meta: meta });
   } catch (err) {
     return jsonOut_({ ok: false, error: String(err) });
   }
@@ -1311,8 +1325,8 @@ function doGet(e) {
 
 function doPost(e) {
   try {
-    const folder = getOrCreateFolder_();
     const data = JSON.parse(e.postData.contents || '{}');
+    const folder = getOrCreateFolder_(data.folderId);
     const action = data.action || 'upload';
     const meta = readMeta_(folder);
     meta.exams = meta.exams || {};
@@ -1364,6 +1378,8 @@ function doPost(e) {
                 return { school: 'Đại học Bách Khoa — CNTT', block: 'A00', targetScore: 27.0 };
             })(),
             driveUrl: localStorage.getItem('khode_drive_url') || '',
+            driveFolderInput: localStorage.getItem('khode_drive_folder_input') || '',
+            driveFolderId: localStorage.getItem('khode_drive_folder_id') || '',
             filterSubject: 'ALL',
             searchQuery: '',
             sortBy: 'newest',
@@ -2270,6 +2286,19 @@ function doPost(e) {
             return Boolean(state.driveUrl && state.driveUrl.startsWith('http'));
         }
 
+        function extractDriveFolderId(raw) {
+            const val = String(raw || '').trim();
+            if (!val) return '';
+            // Hỗ trợ link dạng: https://drive.google.com/drive/folders/ID... hoặc ?id=ID
+            const folderMatch = val.match(/\/folders\/([a-zA-Z0-9_-]{10,})/);
+            if (folderMatch) return folderMatch[1];
+            const idParamMatch = val.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+            if (idParamMatch) return idParamMatch[1];
+            // Nếu người dùng dán thẳng ID thư mục
+            if (/^[a-zA-Z0-9_-]{10,}$/.test(val)) return val;
+            return '';
+        }
+
         function updateDriveButtonUI() {
             const dot = document.getElementById('driveStatusDot');
             const label = document.getElementById('driveBtnLabel');
@@ -2334,6 +2363,7 @@ function doPost(e) {
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
                     action: 'upload',
+                    folderId: state.driveFolderId || '',
                     fileName: exam.fileName || `${exam.title}.pdf`,
                     base64,
                     examMeta: extractExamMeta(exam)
@@ -2355,6 +2385,7 @@ function doPost(e) {
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
                     action: 'saveMeta',
+                    folderId: state.driveFolderId || '',
                     exams: examsMap,
                     settings: {
                         goalTarget: state.goalTarget,
@@ -2378,7 +2409,7 @@ function doPost(e) {
             await fetch(state.driveUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ action: 'delete', fileId })
+                body: JSON.stringify({ action: 'delete', folderId: state.driveFolderId || '', fileId })
             });
         }
 
@@ -2389,7 +2420,10 @@ function doPost(e) {
             if (icon) icon.classList.add('animate-spin');
 
             try {
-                const res = await fetch(`${state.driveUrl}?action=list`);
+                const listUrl = state.driveFolderId
+                    ? `${state.driveUrl}?action=list&folderId=${encodeURIComponent(state.driveFolderId)}`
+                    : `${state.driveUrl}?action=list`;
+                const res = await fetch(listUrl);
                 const data = await res.json();
                 if (!data.ok) throw new Error(data.error || 'Lỗi đọc thư mục Drive');
 
@@ -3024,26 +3058,43 @@ function doPost(e) {
             // Modal Google Drive 2 chiều
             document.getElementById('openDriveModalBtn').addEventListener('click', () => {
                 document.getElementById('driveUrlInput').value = state.driveUrl;
+                document.getElementById('driveFolderInput').value = state.driveFolderInput || state.driveFolderId;
                 showModal('driveModal');
             });
             document.getElementById('syncDriveBtn').addEventListener('click', () => syncWithGoogleDrive({ silent: false }));
             document.getElementById('driveForm').addEventListener('submit', (e) => {
                 e.preventDefault();
                 const url = document.getElementById('driveUrlInput').value.trim();
+                const rawFolder = document.getElementById('driveFolderInput').value.trim();
+                const parsedFolderId = extractDriveFolderId(rawFolder);
+
                 if (!url.startsWith('http')) {
                     showToast('Đường dẫn Web App chưa hợp lệ.', 'error');
                     return;
                 }
+                if (rawFolder && !parsedFolderId) {
+                    showToast('Link hoặc ID thư mục Google Drive chưa đúng định dạng.', 'error');
+                    return;
+                }
+
                 state.driveUrl = url;
+                state.driveFolderInput = rawFolder;
+                state.driveFolderId = parsedFolderId;
                 localStorage.setItem('khode_drive_url', url);
+                localStorage.setItem('khode_drive_folder_input', rawFolder);
+                localStorage.setItem('khode_drive_folder_id', parsedFolderId);
                 updateDriveButtonUI();
                 hideModal('driveModal');
-                showToast('Đã kết nối Google Drive! Đang đồng bộ 2 chiều...', 'info');
+                showToast('Đã lưu cài đặt Drive! Đang đồng bộ 2 chiều...', 'info');
                 syncWithGoogleDrive({ silent: false });
             });
             document.getElementById('disconnectDriveBtn').addEventListener('click', () => {
                 state.driveUrl = '';
+                state.driveFolderInput = '';
+                state.driveFolderId = '';
                 localStorage.removeItem('khode_drive_url');
+                localStorage.removeItem('khode_drive_folder_input');
+                localStorage.removeItem('khode_drive_folder_id');
                 updateDriveButtonUI();
                 hideModal('driveModal');
                 showToast('Đã ngắt kết nối Google Drive.');
